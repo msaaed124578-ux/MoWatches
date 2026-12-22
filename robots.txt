@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://msaaed124578-ux.github.io/MoWatches/sitemap.xml
