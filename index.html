@@ -155,7 +155,7 @@ footer a{color:#e9e4d8!important}
 .toast{position:fixed;bottom:92px;right:50%;transform:translateX(50%) translateY(20px);background:var(--emerald);color:#fbfaf7;padding:11px 26px;font-weight:500;letter-spacing:.04em;z-index:100;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(50%)}
 .swatches{display:flex;gap:6px;justify-content:center;margin:8px 0 2px;flex-wrap:wrap}.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);padding:0;overflow:hidden;cursor:pointer;background:#fff}.sw img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;display:block}.sw.active{border-color:var(--copper,#b87333);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--copper,#b87333)}.color-name{text-align:center;color:var(--muted);font-size:.85rem;margin:2px 0 6px}
-</style>
+.pay-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}.pay-badge{display:inline-flex;align-items:center;gap:7px;background:#fffdf8;border:1px solid #e5d9c3;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem;direction:ltr}.pay-badge i{font-style:normal;font-size:1.05rem}.pay-badge.instapay{color:#5b2d8e}.pay-badge.vodafone{color:#e60000}</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -190,6 +190,7 @@ footer a{color:#e9e4d8!important}
     <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C9.8 16.6 6.4 13.2 5.7 8.5 5.5 7 6.5 5.8 8 5.5l1 2.5z" transform="scale(.92) translate(1 1)"/></svg></div><b>طلب سريع واتساب</b><span>رد في أسرع وقت</span><div class="rule"></div></div>
   </div>
   <p class="deposit-info"><span class="di"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg><span>معلومة: تأكيد الحجز <b>200 ج.م</b> للجدية، وبيتخصم من الإجمالي والباقي عند الاستلام.</span></span></p>
+    <div class="pay-badges" aria-label="طرق الدفع"><span class="pay-badge instapay"><i>◉</i>InstaPay</span><span class="pay-badge vodafone"><i>◐</i>Vodafone Cash</span></div>
   <div class="toolbar">
     <div class="chips" id="chips">
       <button class="chip active" data-cat="all">الكل</button>
@@ -208,16 +209,16 @@ footer a{color:#e9e4d8!important}
     <h2>اطلب في <span>3 خطوات</span></h2>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>اختار اللي يعجبك</h3><p>ضيف المنتجات للسلة أو دوس على أي منتج تشوف تفاصيله.</p></div>
-      <div class="step"><div class="n">2</div><h3>ابعت الطلب وأكّد الحجز</h3><p>ابعت طلبك واتساب، وأكّد الحجز بـ200 ج.م للجدية. الـ200 بتتخصم من الإجمالي، وطريقة دفعها بنتأكد عليها معاك على واتساب.</p></div>
-      <div class="step"><div class="n">3</div><h3>استلم وعاين وادفع الباقي</h3><p>التوصيل لكل المحافظات، عاين المنتج وادفع الباقي بعد خصم الـ200، كاش أو InstaPay.</p></div>
+      <div class="step"><div class="n">2</div><h3>ابعت الطلب وأكّد الحجز</h3><p>ابعت طلبك واتساب، وأكّد الحجز بـ200 ج.م للجدية. الـ200 بتتخصم من الإجمالي، والدفع InstaPay أو Vodafone Cash.</p></div>
+      <div class="step"><div class="n">3</div><h3>استلم وعاين وادفع الباقي</h3><p>التوصيل لكل المحافظات، عاين المنتج وادفع الباقي بعد خصم الـ200، InstaPay أو Vodafone Cash.</p></div>
     </div>
   </section>
   <section class="block faq">
     <h2>أسئلة <span>شائعة</span></h2>
-    <details><summary>إيه الـ200 جنيه بتاعة تأكيد الحجز؟</summary><p>دي دفعة تأكيد للجدية عشان نحجزلك المنتج ونجهز طلبك. الـ200 ج.م بتتخصم من إجمالي الطلب، والباقي بتدفعه عند الاستلام. طريقة دفع التأكيد بنتأكد عليها معاك على واتساب بعد ما تبعت الطلب.</p></details>
+    <details><summary>إيه الـ200 جنيه بتاعة تأكيد الحجز؟</summary><p>دي دفعة تأكيد للجدية عشان نحجزلك المنتج ونجهز طلبك. الـ200 ج.م بتتخصم من إجمالي الطلب، والباقي بتدفعه عند الاستلام. الدفع InstaPay أو Vodafone Cash.</p></details>
     <details><summary>التوصيل بياخد قد إيه وبيكلف كام؟</summary><p>بنوصل لكل المحافظات، ومدة وتكلفة الشحن بتتحدد حسب محافظتك وبتتأكد معاك على واتساب قبل ما نشحن.</p></details>
     <details><summary>أقدر أعاين المنتج قبل ما أدفع؟</summary><p>أيوه، المعاينة متاحة عند الاستلام، ولو المنتج مش زي ما طلبته ما تستلمش.</p></details>
-    <details><summary>الدفع إزاي؟</summary><p>بتدفع 200 ج.م لتأكيد الحجز للجدية، وبتتخصم من الإجمالي. الباقي عند الاستلام كاش أو InstaPay، اختار اللي يريحك.</p></details>
+    <details><summary>الدفع إزاي؟</summary><p>بتدفع 200 ج.م لتأكيد الحجز للجدية، وبتتخصم من الإجمالي. الباقي عند الاستلام InstaPay أو Vodafone Cash، اختار اللي يريحك.</p></details>
     <details><summary>المنتج بييجي في علبة؟</summary><p>أيوه، كل ساعة بتيجي في علبتها، مناسبين للإهداء على طول.</p></details>
   </section>
 </main>
@@ -238,7 +239,7 @@ footer a{color:#e9e4d8!important}
     <div class="total"><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div>
     <div class="total" style="font-size:.98rem"><span>تأكيد الحجز للجدية</span><b>200 ج.م</b></div>
     <div class="total" style="font-size:.98rem"><span>الباقي عند الاستلام</span><b id="cartRemaining">0 ج.م</b></div>
-    <p class="deposit-note">تأكيد الحجز <b>200 ج.م</b> للجدية، وبيتخصم من الإجمالي والباقي عند الاستلام. طريقة دفع التأكيد بنتأكد عليها على واتساب.</p>
+    <p class="deposit-note">تأكيد الحجز <b>200 ج.م</b> للجدية، وبيتخصم من الإجمالي والباقي عند الاستلام. الدفع InstaPay أو Vodafone Cash.</p>
     <p class="ship">الشحن بيتحسب حسب المحافظة وبيتأكد على واتساب.</p>
     <button class="checkout" id="checkoutBtn">ابعت الطلب على واتساب</button>
     <div class="fallback" id="waFallback">
@@ -385,7 +386,7 @@ function closeModal(){document.getElementById('modal').classList.remove('open')}
 function orderMessage(){
   var items=cartList(),lines=['أهلاً Mo Watches، عايز أطلب:',''];
   items.forEach(function(x,i){lines.push((i+1)+'. '+x.product.name+(x.colorName?' — اللون: '+x.colorName:'')+' ('+CATS[x.product.cat]+') × '+x.qty+' = '+fmt(x.product.price*x.qty))});
-  lines.push('','الإجمالي: '+fmt(cartTotal())+' (غير شامل الشحن)','عارف إن تأكيد الحجز 200 جنيه للجدية، وإنها هتتخصم من الإجمالي والباقي '+fmt(Math.max(0,cartTotal()-200))+' عند الاستلام (غير شامل الشحن).','طريقة دفع تأكيد الحجز هنتأكد عليها هنا على واتساب.','','الاسم: ','المحافظة والعنوان: ','رقم الموبايل: ');
+  lines.push('','الإجمالي: '+fmt(cartTotal())+' (غير شامل الشحن)','عارف إن تأكيد الحجز 200 جنيه للجدية، وإنها هتتخصم من الإجمالي والباقي '+fmt(Math.max(0,cartTotal()-200))+' عند الاستلام (غير شامل الشحن).','دفع تأكيد الحجز InstaPay أو Vodafone Cash.','','الاسم: ','المحافظة والعنوان: ','رقم الموبايل: ');
   return lines.join('\n');
 }
 var lastMsg='';
