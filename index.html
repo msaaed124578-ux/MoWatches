@@ -155,7 +155,7 @@ footer a{color:#e9e4d8!important}
 .toast{position:fixed;bottom:92px;right:50%;transform:translateX(50%) translateY(20px);background:var(--emerald);color:#fbfaf7;padding:11px 26px;font-weight:500;letter-spacing:.04em;z-index:100;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(50%)}
 .swatches{display:flex;gap:6px;justify-content:center;margin:8px 0 2px;flex-wrap:wrap}.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);padding:0;overflow:hidden;cursor:pointer;background:#fff}.sw img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;display:block}.sw.active{border-color:var(--copper,#b87333);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--copper,#b87333)}.color-name{text-align:center;color:var(--muted);font-size:.85rem;margin:2px 0 6px}
-.pay-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}.pay-badge{display:inline-flex;align-items:center;gap:7px;background:#fffdf8;border:1px solid #e5d9c3;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem;direction:ltr}.pay-badge i{font-style:normal;font-size:1.05rem}.pay-badge.instapay{color:#5b2d8e}.pay-badge.vodafone{color:#e60000}</style>
+.pay-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}.pay-badge{display:inline-flex;align-items:center;gap:7px;background:#fffdf8;border:1px solid #e5d9c3;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem;direction:ltr}.pay-badge i{font-style:normal;font-size:1.05rem}.pay-badge.instapay{color:#5b2d8e}.pay-badge.vodafone{color:#e60000}.order-form{margin:14px 0;text-align:right}.order-form h4{margin:0 0 10px;font-size:1rem}.order-form label{display:block;font-size:.88rem;font-weight:700;margin:0 0 10px}.order-form input,.order-form select{width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border:1px solid #ddd2bd;border-radius:10px;background:#fffdf8;font:inherit;font-weight:400}.form-err{color:#b3261e;font-size:.88rem;min-height:1.2em;margin:4px 0 0}</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -241,7 +241,16 @@ footer a{color:#e9e4d8!important}
     <div class="total" style="font-size:.98rem"><span>الباقي عند الاستلام</span><b id="cartRemaining">0 ج.م</b></div>
     <p class="deposit-note">تأكيد الحجز <b>200 ج.م</b> للجدية، وبيتخصم من الإجمالي والباقي عند الاستلام. الدفع InstaPay أو Vodafone Cash.</p>
     <p class="ship">الشحن بيتحسب حسب المحافظة وبيتأكد على واتساب.</p>
-    <button class="checkout" id="checkoutBtn">ابعت الطلب على واتساب</button>
+    <div class="order-form">
+      <h4>بيانات الحجز</h4>
+      <label>الاسم بالكامل<input id="custName" type="text" placeholder="اكتب اسمك" autocomplete="name"></label>
+      <label>رقم الموبايل<input id="custPhone" type="tel" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel"></label>
+      <label>المحافظة والعنوان<input id="custAddress" type="text" placeholder="المحافظة - المنطقة - الشارع" autocomplete="street-address"></label>
+      <label>طريقة الدفع<select id="custPay"><option value="InstaPay">InstaPay</option><option value="Vodafone Cash">Vodafone Cash</option></select></label>
+      <label>ملاحظات (اختياري)<input id="custNotes" type="text" placeholder="أي ملاحظة على الطلب"></label>
+      <p class="form-err" id="formErr"></p>
+    </div>
+    <button class="checkout" id="checkoutBtn">أكّد الحجز وابعت الطلب</button>
     <div class="fallback" id="waFallback">
       <p>لو واتساب ما فتحش، انسخ رسالة الطلب وابعتها على الرقم ده:</p>
       <a class="num" href="tel:+201091810410">0109 181 0410</a>
@@ -383,15 +392,19 @@ function openProduct(id){
   document.getElementById('closeModal').onclick=closeModal;
 }
 function closeModal(){document.getElementById('modal').classList.remove('open')}
-function orderMessage(){
+function custData(){return{name:document.getElementById('custName').value.trim(),phone:document.getElementById('custPhone').value.trim(),address:document.getElementById('custAddress').value.trim(),pay:document.getElementById('custPay').value,notes:document.getElementById('custNotes').value.trim()}}
+function orderMessage(){var cust=custData();
   var items=cartList(),lines=['أهلاً Mo Watches، عايز أطلب:',''];
   items.forEach(function(x,i){lines.push((i+1)+'. '+x.product.name+(x.colorName?' — اللون: '+x.colorName:'')+' ('+CATS[x.product.cat]+') × '+x.qty+' = '+fmt(x.product.price*x.qty))});
-  lines.push('','الإجمالي: '+fmt(cartTotal())+' (غير شامل الشحن)','عارف إن تأكيد الحجز 200 جنيه للجدية، وإنها هتتخصم من الإجمالي والباقي '+fmt(Math.max(0,cartTotal()-200))+' عند الاستلام (غير شامل الشحن).','دفع تأكيد الحجز InstaPay أو Vodafone Cash.','','الاسم: ','المحافظة والعنوان: ','رقم الموبايل: ');
+  lines.push('','الإجمالي: '+fmt(cartTotal())+' (غير شامل الشحن)','عارف إن تأكيد الحجز 200 جنيه للجدية، وإنها هتتخصم من الإجمالي والباقي '+fmt(Math.max(0,cartTotal()-200))+' عند الاستلام (غير شامل الشحن).','دفع تأكيد الحجز InstaPay أو Vodafone Cash.','','الاسم: '+cust.name,'رقم الموبايل: '+cust.phone,'المحافظة والعنوان: '+cust.address,'طريقة الدفع: '+cust.pay,(cust.notes?'ملاحظات: '+cust.notes:''));
   return lines.join('\n');
 }
 var lastMsg='';
 document.getElementById('checkoutBtn').addEventListener('click',function(){
   if(!cartList().length)return;
+  var c=custData(),err=document.getElementById('formErr');
+  if(!c.name||c.phone.replace(/\D/g,'').length<10||!c.address){err.textContent='من فضلك اكتب الاسم ورقم موبايل صحيح والعنوان عشان نأكد الحجز.';return}
+  err.textContent='';
   lastMsg=orderMessage();
   document.getElementById('waFallback').classList.add('show');
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(lastMsg),'_blank');
