@@ -237,6 +237,13 @@ footer a{color:#e9e4d8!important}
 .step .n{font-size:1.05rem;margin-bottom:4px}
 .step h3{font-size:.92rem;margin-bottom:4px}
 .step p{font-size:.78rem;line-height:1.5}
+
+/* cart scroll fix 2026-12-24: whole drawer scrolls so booking form + order button are reachable on iPhone */
+.drawer{height:100vh;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.drawer-head{position:sticky;top:0;background:#fff;z-index:2;flex:none}
+.cart-items{flex:none;overflow:visible}
+.cart-foot{flex:none;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.order-form input,.order-form select,.order-form textarea{font-size:16px}
 </style>
 </head>
 <body>
