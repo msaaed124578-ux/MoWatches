@@ -215,6 +215,13 @@ footer a{color:#e9e4d8!important}
 .btn-line:hover{color:#f0d98c;border-color:#e9cf8a}
 .chip{padding:11px 26px;font-size:1rem;position:relative}
 .chip.active{background:linear-gradient(160deg,#14503f,#052a20);color:#f0d98c;box-shadow:0 10px 24px rgba(8,59,46,.35),inset 0 0 0 1px rgba(201,162,75,.6)}
+
+/* luxury add to cart */
+.add{position:relative;overflow:hidden;border-radius:999px!important;padding:14px 20px!important;font-family:'Cairo',sans-serif!important;font-weight:800!important;font-size:1rem!important;background:linear-gradient(160deg,#f0d98c,#c9a24b 45%,#8f6414)!important;color:#2e2103!important;border:1px solid rgba(255,235,180,.7)!important;box-shadow:0 12px 28px rgba(184,134,47,.4),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .2s}
+.add:active{transform:scale(.97)}
+.add::before{content:"";position:absolute;inset:3px;border:1px solid rgba(255,244,200,.55);border-radius:999px;pointer-events:none}
+.add::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:btnShine 3.6s ease-in-out infinite}
+.add[data-buy]{background:linear-gradient(160deg,#14503f,#052a20)!important;color:#f0d98c!important;border-color:#c9a24b!important;box-shadow:0 12px 28px rgba(8,59,46,.4)}
 </style>
 </head>
 <body>
