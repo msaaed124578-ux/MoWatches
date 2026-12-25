@@ -250,6 +250,39 @@ footer a{color:#e9e4d8!important}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7NRP7ZRH79');</script>
 <script>document.addEventListener('click',function(e){var t=e.target.closest('a,button');if(!t)return;var href=t.href||'';var txt=(t.innerText||t.textContent||'');if(href.indexOf('wa.me')>-1||href.indexOf('whatsapp')>-1||t.id==='checkoutBtn'||t.hasAttribute('data-buy')||(t.type==='submit'&&txt.indexOf('واتساب')>-1)){if(typeof gtag==='function')gtag('event','whatsapp_click',{site:'Mo Watches',link_text:txt.trim().slice(0,80),link_url:href});}},true);</script>
 
+
+<style id="lux-fx">
+@media (prefers-reduced-motion:no-preference){
+.btn,.add,.chip,.cart-btn,.sticky-bar button,.sticky-bar a{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .25s ease,background .25s}
+.btn:active,.add:active,.chip:active,.cart-btn:active{transform:scale(.94)!important}
+.btn::after,.add::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(130%);pointer-events:none}
+.btn.fx-shine::after,.add.fx-shine::after{animation:fxShine .65s ease}
+@keyframes fxShine{to{transform:translateX(-130%)}}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:active{transform:translateY(-6px) scale(.985);box-shadow:0 22px 44px rgba(8,59,46,.28)}
+@media(hover:hover){.card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(8,59,46,.25)}.card:hover .img>img{transform:scale(1.07) rotate(-1deg)}}
+.card .img>img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.chip.active{animation:fxChip .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fxChip{0%{transform:scale(.88)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.cart-count.fx-pop,#stickyCount.fx-pop{animation:fxPop .55s cubic-bezier(.2,2,.4,1)}
+@keyframes fxPop{40%{transform:scale(1.65) rotate(-8deg)}}
+.modal.open .sheet{animation:fxModal .45s cubic-bezier(.2,1.25,.3,1)}
+@keyframes fxModal{from{opacity:0;transform:translateY(46px) scale(.94)}}
+.drawer{transition:transform .45s cubic-bezier(.2,.9,.25,1)!important}
+.fx-reveal{opacity:0;transform:translateY(34px) scale(.97)}
+.fx-reveal.fx-in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.hero-img{animation:fxFloat 5s ease-in-out infinite;will-change:transform}
+@keyframes fxFloat{50%{transform:translateY(-12px) rotate(.6deg)}}
+.hero-img.fx-tilt{animation:none;transition:transform .25s ease}
+.fx-fly{position:fixed;z-index:999;border-radius:18px;object-fit:cover;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:all .75s cubic-bezier(.3,-.1,.3,1)}
+.fx-ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.65),transparent 65%);transform:translate(-50%,-50%) scale(0);pointer-events:none;animation:fxRip .6s ease-out forwards}
+@keyframes fxRip{to{transform:translate(-50%,-50%) scale(3);opacity:0}}
+.fx-spark{position:fixed;z-index:1000;color:#c9a24b;pointer-events:none;font-size:18px;animation:fxSpark .8s ease-out forwards;text-shadow:0 2px 8px rgba(201,162,75,.8)}
+@keyframes fxSpark{to{transform:translate(var(--dx),var(--dy)) rotate(160deg) scale(.3);opacity:0}}
+.card.fx-added{animation:fxAdded .6s ease}
+@keyframes fxAdded{35%{transform:scale(1.03);box-shadow:0 0 0 3px #c9a24b,0 24px 48px rgba(8,59,46,.3)}}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -598,5 +631,48 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal(
 render();renderCart();
 </script>
 <script>try{document.getElementById("heroImg").src=IMG_OMEGA4}catch(e){}</script>
+
+<script id="lux-fx-js">
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.addEventListener('pointerdown',function(e){
+ var b=e.target.closest('.btn,.add,.chip,.cart-btn,.sticky-bar button,.sticky-bar a,button');
+ if(!b)return;b.classList.remove('fx-shine');void b.offsetWidth;b.classList.add('fx-shine');
+ var r=b.getBoundingClientRect(),rip=document.createElement('span');rip.className='fx-ripple';
+ var d=Math.max(r.width,r.height);rip.style.width=rip.style.height=d+'px';
+ rip.style.left=(e.clientX-r.left)+'px';rip.style.top=(e.clientY-r.top)+'px';
+ if(getComputedStyle(b).position==='static')b.style.position='relative';
+ b.appendChild(rip);setTimeout(function(){rip.remove()},650);
+},true);
+document.addEventListener('click',function(e){
+ var add=e.target.closest('[data-add]');if(!add)return;
+ var card=add.closest('.card'),img=card?card.querySelector('.img>img'):null;
+ var target=document.getElementById('cartBtn');
+ if(card){card.classList.remove('fx-added');void card.offsetWidth;card.classList.add('fx-added')}
+ for(var i=0;i<7;i++){var sp=document.createElement('span');sp.className='fx-spark';sp.textContent='✦';
+  sp.style.left=e.clientX+'px';sp.style.top=e.clientY+'px';
+  sp.style.setProperty('--dx',(Math.random()*130-65)+'px');sp.style.setProperty('--dy',(-40-Math.random()*80)+'px');
+  document.body.appendChild(sp);(function(el){setTimeout(function(){el.remove()},850)})(sp)}
+ if(img&&target){var a=img.getBoundingClientRect(),t=target.getBoundingClientRect(),fly=img.cloneNode();
+  fly.className='fx-fly';fly.style.left=a.left+'px';fly.style.top=a.top+'px';fly.style.width=a.width+'px';fly.style.height=a.height+'px';
+  document.body.appendChild(fly);
+  requestAnimationFrame(function(){fly.style.left=(t.left+t.width/2-18)+'px';fly.style.top=(t.top+t.height/2-18)+'px';
+   fly.style.width='36px';fly.style.height='36px';fly.style.opacity='.25';fly.style.borderRadius='50%';fly.style.transform='rotate(18deg)'});
+  setTimeout(function(){fly.remove();
+   ['cartCount','stickyCount'].forEach(function(id){var el=document.getElementById(id);if(el){el.classList.remove('fx-pop');void el.offsetWidth;el.classList.add('fx-pop')}});
+  },780)}
+},true);
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('fx-in');io.unobserve(en.target)}})},{threshold:.08});
+function watch(){document.querySelectorAll('.card,.step,.faq,.benefit').forEach(function(el){if(!el.classList.contains('fx-reveal')){el.classList.add('fx-reveal');io.observe(el)}})}
+watch();new MutationObserver(watch).observe(document.getElementById('grid'),{childList:true});
+var hero=document.querySelector('.hero-img');
+if(hero&&matchMedia('(hover:hover)').matches){
+ hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  hero.classList.add('fx-tilt');hero.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg) translateY(-6px)'});
+ hero.addEventListener('pointerleave',function(){hero.classList.remove('fx-tilt');hero.style.transform=''});
+}
+})();
+</script>
 </body>
 </html>
