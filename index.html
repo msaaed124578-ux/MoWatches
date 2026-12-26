@@ -283,6 +283,47 @@ footer a{color:#e9e4d8!important}
 @keyframes fxAdded{35%{transform:scale(1.03);box-shadow:0 0 0 3px #c9a24b,0 24px 48px rgba(8,59,46,.3)}}
 }
 </style>
+
+<style id="mobile-fixes-26dec">
+/* 1 cart badge inside */
+.head{padding-inline:6px}
+.cart-btn{overflow:visible;margin-inline:4px}
+.cart-count{top:1px;left:1px;z-index:2;box-shadow:0 0 0 2px #fbfaf7}
+/* 2 equal cards */
+.grid{align-items:stretch}
+.card{height:100%}
+.card .body{flex:1}
+.card .price{margin-bottom:14px}
+.card .add{margin-top:auto!important}
+.swatches{min-height:44px;align-content:flex-start}
+.color-name{min-height:1.55em}
+.sw-empty{visibility:hidden}
+/* 3 payment badges no clip */
+.pay-badges{padding-inline:6px;overflow:visible}
+.pay-logo{max-width:46vw;object-fit:contain;flex:none}
+.pay-badge{white-space:nowrap;overflow:visible;padding-inline:18px}
+/* 5 steps stack mobile */
+@media(max-width:759px){.steps{grid-template-columns:1fr!important;gap:12px}.step{padding:18px 16px}.step h3{font-size:1rem}.step p{font-size:.88rem}}
+/* 6 reveal fast */
+.fx-reveal{opacity:0;transform:translateY(10px)}
+.fx-reveal.fx-in{opacity:1;transform:none;transition:opacity .22s ease,transform .22s ease}
+/* 7 toast top + footer clearance */
+.toast{bottom:auto;top:calc(76px + env(safe-area-inset-top));z-index:120;max-width:92vw;white-space:normal;text-align:center}
+body{padding-bottom:96px}
+footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+/* 4 hero compact mobile */
+@media(max-width:859px){
+ .hero{padding:28px 18px 30px;gap:22px;margin-top:12px}
+ .eyebrow{margin-bottom:10px}
+ .hero h1{font-size:2.05rem;line-height:1.2}
+ .hero .rule{margin:14px 0}
+ .hero p{font-size:.98rem;line-height:1.65}
+ .hero-cta{margin-top:18px;gap:10px}
+ .hero-cta .btn{padding:13px 24px;font-size:.95rem;flex:1;white-space:nowrap}
+ .hero .from{margin-top:14px}
+ .hero-img img{aspect-ratio:4/3.6}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -515,7 +556,7 @@ var state={cat:'all',q:'',sort:'featured'};
 var selColor={};
 function pImg(p){return p.colors?p.colors[selColor[p.id]||0].img:p.img}
 function pColorName(p){return p.colors?p.colors[selColor[p.id]||0].name:''}
-function swatches(p){if(!p.colors)return '';var cur=selColor[p.id]||0;return '<div class="swatches">'+p.colors.map(function(c,i){return '<button class="sw'+(i===cur?' active':'')+'" data-color="'+p.id+':'+i+'" aria-label="'+c.name+'" title="'+c.name+'"><img src="'+c.img+'" alt="'+c.name+'"></button>'}).join('')+'</div><div class="color-name">اللون: '+p.colors[cur].name+'</div>'}
+function swatches(p){if(!p.colors)return '<div class="swatches sw-empty" aria-hidden="true"></div><div class="color-name">&nbsp;</div>';var cur=selColor[p.id]||0;return '<div class="swatches">'+p.colors.map(function(c,i){return '<button class="sw'+(i===cur?' active':'')+'" data-color="'+p.id+':'+i+'" aria-label="'+c.name+'" title="'+c.name+'"><img src="'+c.img+'" alt="'+c.name+'"></button>'}).join('')+'</div><div class="color-name">اللون: '+p.colors[cur].name+'</div>'}
 var cart={};
 try{cart=JSON.parse(localStorage.getItem('moCartWatches12')||'{}')}catch(e){cart={}}
 function fmt(n){return n.toLocaleString('en-US')+' ج.م'}
