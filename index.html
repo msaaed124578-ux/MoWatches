@@ -440,6 +440,108 @@ html{scroll-padding-top:118px}
 .news-ticker--watches{background:linear-gradient(90deg,#0d1117,#0e7c86 55%,#12161b);color:#f7f3e8;border-bottom:1px solid rgba(201,162,39,.75);box-shadow:0 2px 14px rgba(23,195,212,.18)}
 .news-ticker--watches .news-ticker__dot{color:#ecd27a}
 </style>
+
+<style>
+/* Hybrid published 2026-12-30: dark ticker/header/hero/footer, light cream shopping area */
+:root{color-scheme:light}
+html{background:#f7f1e5}
+body{color:#1c2420;background:
+  radial-gradient(760px 420px at 92% 0%,rgba(23,195,212,.14),transparent 62%),
+  radial-gradient(680px 520px at -8% 30%,rgba(201,162,39,.13),transparent 64%),
+  linear-gradient(180deg,#fbf7ee 0%,#f7f1e5 42%,#fbfaf7 100%);
+  background-attachment:fixed}
+/* Keep the luxury dark frame */
+.news-ticker,header,.hero,footer,.sticky-bar{color:#f2f5f7}
+header{background:rgba(14,18,22,.94);border-bottom:1px solid rgba(23,195,212,.28)}
+.hero{background:radial-gradient(120% 90% at 50% 0%,rgba(14,124,134,.58) 0%,rgba(8,63,70,.68) 55%,rgba(18,22,27,.94) 100%);border-color:rgba(23,195,212,.34)}
+footer{background:linear-gradient(180deg,#171d24,#0c1014);border-top:1px solid rgba(23,195,212,.28)}
+/* Light cream middle: features, filters, products, steps, FAQ */
+.features{border-bottom-color:rgba(14,124,134,.18)}
+.feat{border-color:rgba(14,124,134,.16)}
+.feat .ic{border-color:rgba(14,124,134,.42);color:#0e7c86;background:rgba(255,255,255,.55)}
+.feat b{color:#17201d}.feat span{color:#66736c}
+.deposit-info{color:#52615a}.deposit-info b{color:#8a643c}.deposit-info svg{stroke:#0e7c86}
+.deposit-info::before,.deposit-info::after{background:rgba(14,124,134,.22)}
+.pay-badge{background:rgba(255,255,255,.72);border-color:rgba(14,124,134,.18);color:#1c2420}
+.chip{background:rgba(255,255,255,.82);color:#24312c;border:1px solid rgba(14,124,134,.24);box-shadow:0 5px 16px rgba(65,52,28,.10)}
+.chip:hover{border-color:#c9a227;color:#7c5c12;background:#fffaf0}
+.chip.active{background:linear-gradient(160deg,#17c3d4,#0e7c86);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(14,124,134,.30)}
+.sort{background:rgba(255,255,255,.88);color:#24312c;border:1px solid rgba(14,124,134,.24);box-shadow:0 5px 16px rgba(65,52,28,.08)}
+.sort option{background:#fffdf8;color:#24312c}
+.grid{background:transparent}
+.card{background:linear-gradient(180deg,#fffdf8,#fbf6ea);border:1px solid rgba(138,100,60,.18);box-shadow:0 16px 36px rgba(80,61,30,.13)}
+.card .img{background:#f5ecdc}
+.card h3{color:#1c2420}.card .cat{color:#0e7c86}.card .short{color:#5b6962}
+.badge{background:rgba(8,63,70,.94);color:#fff;border:1px solid rgba(23,195,212,.55);box-shadow:0 6px 16px rgba(8,63,70,.24)}
+.off{background:#c62828;color:#fff;border:1px solid #8e1414;box-shadow:0 7px 18px rgba(198,40,40,.34);font-weight:800}
+.price b{color:#083f46}.price s{color:#8a938d}
+.add{box-shadow:0 10px 24px rgba(201,162,39,.28)}
+.add[data-buy]{box-shadow:0 10px 24px rgba(14,124,134,.28)}
+.empty{color:#66736c}
+section.block h2{color:#17201d}section.block h2 span{color:#0e7c86}
+section.block h2::after{background:#c9a227}
+.step{background:rgba(255,255,255,.78);border:1px solid rgba(14,124,134,.18);box-shadow:0 12px 28px rgba(80,61,30,.09)}
+.step .n{color:#0e7c86}.step h3{color:#1c2420}.step p{color:#5f6d66}
+.faq details{border-bottom-color:rgba(14,124,134,.18)}
+.faq details:first-of-type{border-top-color:rgba(14,124,134,.18)}
+.faq summary{color:#1c2420}.faq summary::after{color:#0e7c86}.faq p{color:#5f6d66}
+/* Cart/product sheet match the light shopping area for readability */
+.drawer{background:#fffdf8;color:#1c2420}
+.drawer-head{background:#fffdf8;border-bottom-color:rgba(14,124,134,.18)}
+.drawer-head h3{color:#1c2420}.x{color:#66736c}
+.ci{border-bottom-color:rgba(14,124,134,.15)}
+.ci img{background:#f5ecdc}.ci .p{color:#083f46}
+.qty button{border-color:rgba(14,124,134,.30);color:#1c2420;background:#fff}
+.rm{color:#c62828}
+.cart-foot{border-top-color:rgba(14,124,134,.18)}
+.total b{color:#083f46}.ship{color:#66736c}
+.deposit-note{border-color:rgba(201,162,39,.55);color:#24312c;background:rgba(201,162,39,.10)}
+.deposit-note b{color:#7c5c12}
+.fallback{border-color:rgba(201,162,39,.45);background:#fbf6ea}
+.fallback p{color:#5f6d66}.fallback .num{color:#0e7c86}
+.copy-btn{border-color:rgba(14,124,134,.38)!important;color:#0e7c86!important;background:#fff}
+.fallback textarea{background:#fff;border-color:rgba(14,124,134,.25);color:#1c2420}
+.sheet{background:#fffdf8;color:#1c2420}
+.sheet img{background:#f5ecdc}
+.sheet h3{color:#1c2420}.sheet .desc{color:#5f6d66}
+.sheet .specs span{border-color:rgba(14,124,134,.30);color:#0e7c86;background:#fff}
+.sw{background:#f5ecdc;border-color:rgba(14,124,134,.28)}
+.sw.active{border-color:#c9a227;box-shadow:0 0 0 2px #fffdf8,0 0 0 4px #c9a227}
+.color-name{color:#66736c}
+.order-form input,.order-form select,.order-form textarea{border-color:rgba(14,124,134,.28);background:#fff;color:#1c2420}
+.form-err{color:#c62828}
+.card:active{box-shadow:0 20px 40px rgba(80,61,30,.18)}
+@media(hover:hover){.card:hover{box-shadow:0 24px 46px rgba(80,61,30,.20);border-color:rgba(14,124,134,.34)}}
+@keyframes fxAdded{35%{transform:scale(1.03);box-shadow:0 0 0 3px #c9a227,0 22px 44px rgba(80,61,30,.22)}}
+</style>
+<style>
+/* Reviewer fixes 2026-12-30: equal cards, shorter mobile hero, show-more */
+.card{height:100%}
+.card .body{flex:1}
+.card h3{min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.card .short{min-height:2.4em}
+.swatches{height:44px;min-height:44px;align-content:flex-start;flex:none}
+.color-name{height:1.55em;min-height:1.55em;flex:none}
+.card .price{margin-top:auto}
+.card .add{margin-top:14px!important}
+.more-wrap{text-align:center;margin:38px 0 6px}
+.more-btn{background:linear-gradient(160deg,#17c3d4,#0e7c86);color:#fff;border:none;border-radius:999px;padding:14px 38px;font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(14,124,134,.32);transition:transform .15s ease}
+.more-btn:active{transform:scale(.97)}
+.more-btn[hidden]{display:none}
+@media(max-width:859px){
+ .hero{padding:20px 16px 22px;gap:16px;margin-top:10px;border-radius:22px}
+ .eyebrow{margin-bottom:6px}
+ .hero h1{font-size:1.8rem;line-height:1.18}
+ .hero .rule{margin:10px 0}
+ .hero p{font-size:.94rem;line-height:1.55}
+ .hero-cta{margin-top:14px}
+ .hero-cta .btn{padding:12px 18px}
+ .hero .from{margin-top:10px}
+ .hero-img img{aspect-ratio:4/2.9}
+ .features{margin-top:0}
+ .toolbar{margin:26px 0 22px}
+}
+</style>
 </head>
 <body>
 <div class="news-ticker news-ticker--watches" role="button" tabindex="0" aria-pressed="false" aria-label="شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل" title="دوس للإيقاف أو التشغيل" onclick="this.classList.toggle('is-paused');this.setAttribute('aria-pressed',this.classList.contains('is-paused'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><div class="news-ticker__track"><div class="news-ticker__group"><span class="news-ticker__item">عاين ساعتك عند الاستلام</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">الدفع InstaPay وفودافون كاش</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل لكل مصر</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">موديلات رجالي وحريمي</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عاين ساعتك عند الاستلام</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">الدفع InstaPay وفودافون كاش</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل لكل مصر</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">موديلات رجالي وحريمي</span><span class="news-ticker__dot" aria-hidden="true">◆</span></div><div class="news-ticker__group" aria-hidden="true"><span class="news-ticker__item">عاين ساعتك عند الاستلام</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">الدفع InstaPay وفودافون كاش</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل لكل مصر</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">موديلات رجالي وحريمي</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عاين ساعتك عند الاستلام</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">الدفع InstaPay وفودافون كاش</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل لكل مصر</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">موديلات رجالي وحريمي</span><span class="news-ticker__dot" aria-hidden="true">◆</span></div></div></div>
@@ -491,6 +593,7 @@ html{scroll-padding-top:118px}
     </select>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="more-wrap"><button class="more-btn" id="moreBtn" type="button" hidden>شوف المزيد</button></div>
   <section class="block">
     <h2>اطلب في <span>3 خطوات</span></h2>
     <div class="steps">
@@ -683,24 +786,24 @@ var IMG_MF_MF1771='images/img_mf_mf1771.svg';
 var IMG_MF_MF6101='images/img_mf_mf6101.svg';
 var PRODUCTS=[
  {id:1,name:'Boss leather classic',cat:'men',price:700,old:1100,badge:'الأكثر طلبًا',img:IMG_BOSS1,colors:[{name:'بني / روز جولد',img:IMG_BOSS1},{name:'أسود / روز جولد',img:IMG_BOSS2},{name:'أسود / فضي',img:IMG_BOSS3},{name:'فضي / حزام بني',img:IMG_BOSS4},{name:'فضي / حزام أسود',img:IMG_BOSS5}],desc:'ساعة رجالي أنيقة بحزام جلد بنقشة تمساح ومينا كلاسيك بتاريخ، متاحة بخمسة ألوان تناسب كل ستايل.',specs:['حزام جلد','تاريخ','5 ألوان','علبة هدية']},
- {id:2,name:'Tag metal chronograph',cat:'men',price:850,old:1250,badge:'جديد',img:IMG_TAG1,colors:[{name:'أسود / أحمر',img:IMG_TAG1},{name:'أبيض / أحمر',img:IMG_TAG2},{name:'أبيض / أخضر',img:IMG_TAG3},{name:'أسود / أصفر',img:IMG_TAG4},{name:'أزرق',img:IMG_TAG5}],desc:'ساعة رجالي رياضية بحزام معدن ومينا قوية بتاريخ، متاحة بخمسة ألوان تناسب كل ستايل.',specs:['حزام معدن','تاريخ','5 ألوان','علبة هدية']},
- {id:35,name:'Tag Formula metal',cat:'men',price:850,old:1250,badge:'جديد',img:IMG_TAGFORMULA1,colors:[{name:'أبيض وأحمر',img:IMG_TAGFORMULA1},{name:'أبيض وأخضر',img:IMG_TAGFORMULA2},{name:'أسود وأحمر',img:IMG_TAGFORMULA3},{name:'أسود وأخضر',img:IMG_TAGFORMULA4}],desc:'ساعة رجالي رياضية بحزام معدن ومينا قوية بتاريخ، متاحة بأربعة ألوان تناسب كل ستايل.',specs:['حزام معدن','تاريخ','4 ألوان','علبة هدية']},
- {id:36,name:'Zara metal classic',cat:'men',price:1499,old:2000,badge:'جديد',img:IMG_ZARA1,colors:[{name:'فضي',img:IMG_ZARA1},{name:'أسود',img:IMG_ZARA2},{name:'أزرق',img:IMG_ZARA3},{name:'بني',img:IMG_ZARA4}],desc:'ساعة رجالي معدن مارك زارا بماكينة ياباني وضد المياه وتشطيب محترم، متاحة بأربعة ألوان تناسب كل ستايل.',specs:['ماكينة ياباني','ضد المياه','تشطيب محترم','حزام معدن','4 ألوان','علبة هدية']},
- {id:37,name:'CK ladies square gold',cat:'women',price:400,old:600,badge:'جديد',img:IMG_CKSQUARE_BLACK,colors:[{name:'مينا أسود',img:IMG_CKSQUARE_BLACK},{name:'مينا دهبي',img:IMG_CKSQUARE_GOLD}],desc:'ساعة حريمي دهبي بسوار سلسلة مربعة ومينا أنيقة، شكل شيك يليق بالسهرات والهدايا.',specs:['سوار معدن دهبي','مينا أسود ودهبي','علبة هدية']},
- {id:38,name:'Jess ladies oval gold',cat:'women',price:400,old:600,badge:'جديد',img:IMG_JESS_BROWN,colors:[{name:'مينا بني',img:IMG_JESS_BROWN},{name:'مينا أحمر',img:IMG_JESS_RED},{name:'مينا أبيض',img:IMG_JESS_WHITE},{name:'مينا دهبي',img:IMG_JESS_GOLD},{name:'مينا أسود',img:IMG_JESS_BLACK}],desc:'ساعة حريمي دهبي بسوار سلسلة بيضاوية ومينا ملونة، خفيفة وأنيقة ومتاحة بخمسة ألوان.',specs:['سوار معدن دهبي','5 ألوان مينا','خفيفة','علبة هدية']},
- {id:39,name:'CK ladies crystal gold',cat:'women',price:400,old:600,badge:'جديد',img:IMG_CKCRYSTAL_PINK,colors:[{name:'مينا بينك',img:IMG_CKCRYSTAL_PINK},{name:'مينا أسود',img:IMG_CKCRYSTAL_BLACK},{name:'مينا أبيض',img:IMG_CKCRYSTAL_WHITE}],desc:'ساعة حريمي دهبي بسوار كريستال بيضاوي فخم ومينا ناعمة، قطعة مجوهرات على إيدك.',specs:['سوار كريستال دهبي','3 ألوان مينا','علبة هدية']},
- {id:40,name:'CK ladies oval gold',cat:'women',price:400,old:600,badge:'جديد',img:IMG_CKOVAL_BLACK,colors:[{name:'مينا أسود',img:IMG_CKOVAL_BLACK},{name:'مينا أبيض',img:IMG_CKOVAL_WHITE},{name:'مينا دهبي',img:IMG_CKOVAL_GOLD}],desc:'ساعة حريمي دهبي بيضاوية بسوار سلسلة خرز وأرقام رومانية، أناقة كلاسيك بثلاثة ألوان.',specs:['سوار معدن دهبي','أرقام رومانية','3 ألوان مينا','علبة هدية']},
- {id:41,name:'Tag Formula rubber',cat:'men',price:750,old:1000,badge:'جديد',img:IMG_TAGRUBBER1,colors:[{name:'أخضر',img:IMG_TAGRUBBER1},{name:'أسود',img:IMG_TAGRUBBER2}],desc:'ساعة رجالي رياضية بأستيك ربر مريح ومينا قوية بإطار مرقم وعداد تاريخ، متاحة بالأخضر والأسود.',specs:['أستيك ربر','إطار مرقم','تاريخ','لونين','علبة هدية']},
- {id:42,name:'Hublot rubber sport',cat:'men',price:650,old:950,badge:'جديد',img:IMG_HUBLOTRUBBER1,colors:[{name:'أحمر',img:IMG_HUBLOTRUBBER1},{name:'أسود',img:IMG_HUBLOTRUBBER2},{name:'أبيض',img:IMG_HUBLOTRUBBER2},{name:'رمادي',img:IMG_HUBLOTRUBBER2}],desc:'ساعة رجالي رياضية بأستيك ربر ومينا سكيليتون مكشوفة بكرونوغراف، متاحة بالأحمر والأسود والأبيض والرمادي.',specs:['أستيك ربر','مينا سكيليتون','كرونوغراف','4 ألوان','علبة هدية']},
- {id:43,name:'Hublot metal skeleton',cat:'men',price:750,old:1000,badge:'جديد',img:IMG_HUBLOTMETAL1,colors:[{name:'أسود',img:IMG_HUBLOTMETAL1},{name:'فضي',img:IMG_HUBLOTMETAL2}],desc:'ساعة رجالي معدن بمينا سكيليتون مكشوفة وشكل مميز يلفت العين، متاحة بالأسود والفضي.',specs:['حزام معدن','مينا سكيليتون','لونين','علبة هدية']},  {id:3,name:'Hublot metal sport',cat:'men',price:700,old:1150,badge:'جديد',img:IMG_HUBLOT1,desc:'ساعة رجالي معدن فضي بكرونوغراف ومينا قوية بتاريخ، حضور فخم يليق بكل ستايل.',specs:['حزام معدن','كرونوغراف','تاريخ','علبة هدية']},
-{id:44,name:'G-Shock sport green',cat:'men',price:800,old:1100,badge:'جديد',img:IMG_GSHOCKGREEN,desc:'ساعة رجالي رياضية خضرا شفافة بمينا بني وشاشة ديجيتال، شكل جريء يلفت العين ومناسب للجيم والخروجات اليومية.',specs:['لون أخضر شفاف','شاشة ديجيتال','شكل رياضي','علبة هدية']},
-{id:45,name:'Mini Focus octagon metal',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_OCTTEX1,colors:[{name:'أزرق',img:IMG_MF_OCTTEX1},{name:'أسود',img:IMG_MF_OCTTEX2},{name:'أبيض',img:IMG_MF_OCTTEX3},{name:'أخضر',img:IMG_MF_OCTTEX4}],desc:'ساعة رجالي معدن بشكل مثمن ومينا كرونوغراف بتاريخ، حضور قوي ومتاحة بأربعة ألوان.',specs:['حزام معدن','كرونوغراف','تاريخ','4 ألوان','علبة هدية']},
-{id:46,name:'Mini Focus classic metal',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_ROUNDCLASSIC1,colors:[{name:'أخضر',img:IMG_MF_ROUNDCLASSIC1},{name:'تركوازي',img:IMG_MF_ROUNDCLASSIC2},{name:'أزرق فاتح',img:IMG_MF_ROUNDCLASSIC3}],desc:'ساعة رجالي معدن كلاسيك بمينا كرونوغراف وتاريخ، شكل أنيق يليق الشغل والخروجات.',specs:['حزام معدن','كرونوغراف','تاريخ','3 ألوان','علبة هدية']},
-{id:47,name:'Mini Focus sport rubber',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_RUBBERTACHY1,colors:[{name:'دهبي / أسود',img:IMG_MF_RUBBERTACHY1},{name:'أزرق',img:IMG_MF_RUBBERTACHY2},{name:'روز جولد / أسود',img:IMG_MF_RUBBERTACHY3},{name:'أسود',img:IMG_MF_RUBBERTACHY4},{name:'أخضر / أسود',img:IMG_MF_RUBBERTACHY5}],desc:'ساعة رجالي رياضية بحزام رابر ومينا كرونوغراف وتاريخ، خفيفة ومريحة ومتاحة بخمسة ألوان.',specs:['حزام رابر','كرونوغراف','تاريخ','5 ألوان','علبة هدية']},
-{id:48,name:'Mini Focus chronograph metal',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_ROUNDCHRONO1,colors:[{name:'أبيض',img:IMG_MF_ROUNDCHRONO1},{name:'أخضر',img:IMG_MF_ROUNDCHRONO2},{name:'أزرق',img:IMG_MF_ROUNDCHRONO3},{name:'أسود',img:IMG_MF_ROUNDCHRONO4}],desc:'ساعة رجالي معدن بمينا كرونوغراف وتاريخ وتفاصيل واضحة، متاحة بأربعة ألوان.',specs:['حزام معدن','كرونوغراف','تاريخ','4 ألوان','علبة هدية']},
-{id:49,name:'Mini Focus MF0612',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_MF06121,colors:[{name:'أسود',img:IMG_MF_MF06121},{name:'أزرق وفضي',img:IMG_MF_MF06122},{name:'أخضر',img:IMG_MF_MF06123},{name:'أسود ودهبي',img:IMG_MF_MF06124}],desc:'ساعة رجالي معدن بشكل مثمن ومينا كرونوغراف وتاريخ، من أشهر موديلات ميني فوكس ومتاحة بأربعة ألوان.',specs:['حزام معدن','كرونوغراف','تاريخ','4 ألوان','علبة هدية']},
-{id:50,name:'Mini Focus world timer metal',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_WORLDTIMER1,colors:[{name:'أبيض وأزرق',img:IMG_MF_WORLDTIMER1},{name:'أخضر',img:IMG_MF_WORLDTIMER2},{name:'أسود',img:IMG_MF_WORLDTIMER3}],desc:'ساعة رجالي معدن بإطار مدن العالم ومينا كرونوغراف وتاريخ، شكل مميز للي بيحب التفاصيل.',specs:['حزام معدن','كرونوغراف','تاريخ','3 ألوان','علبة هدية']},
-{id:51,name:'Mini Focus tachymetre metal',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_TACHYMETAL1,colors:[{name:'أبيض',img:IMG_MF_TACHYMETAL1},{name:'أسود',img:IMG_MF_TACHYMETAL2},{name:'أزرق',img:IMG_MF_TACHYMETAL3},{name:'أزرق غامق',img:IMG_MF_TACHYMETAL4}],desc:'ساعة رجالي معدن رياضية بإطار تاكيميتر ومينا كرونوغراف وتاريخ، متاحة بأربعة ألوان.',specs:['حزام معدن','كرونوغراف','تاريخ','4 ألوان','علبة هدية']},
+ {id:2,name:'Tag metal chronograph',cat:'men',price:850,old:1250,badge:'',img:IMG_TAG1,colors:[{name:'أسود / أحمر',img:IMG_TAG1},{name:'أبيض / أحمر',img:IMG_TAG2},{name:'أبيض / أخضر',img:IMG_TAG3},{name:'أسود / أصفر',img:IMG_TAG4},{name:'أزرق',img:IMG_TAG5}],desc:'ساعة رجالي رياضية بحزام معدن ومينا قوية بتاريخ، متاحة بخمسة ألوان تناسب كل ستايل.',specs:['حزام معدن','تاريخ','5 ألوان','علبة هدية']},
+ {id:35,name:'Tag Formula metal',cat:'men',price:850,old:1250,badge:'',img:IMG_TAGFORMULA1,colors:[{name:'أبيض وأحمر',img:IMG_TAGFORMULA1},{name:'أبيض وأخضر',img:IMG_TAGFORMULA2},{name:'أسود وأحمر',img:IMG_TAGFORMULA3},{name:'أسود وأخضر',img:IMG_TAGFORMULA4}],desc:'ساعة رجالي رياضية بحزام معدن ومينا قوية بتاريخ، متاحة بأربعة ألوان تناسب كل ستايل.',specs:['حزام معدن','تاريخ','4 ألوان','علبة هدية']},
+ {id:36,name:'Zara metal classic',cat:'men',price:1499,old:2000,badge:'',img:IMG_ZARA1,colors:[{name:'فضي',img:IMG_ZARA1},{name:'أسود',img:IMG_ZARA2},{name:'أزرق',img:IMG_ZARA3},{name:'بني',img:IMG_ZARA4}],desc:'ساعة رجالي معدن مارك زارا بماكينة ياباني وضد المياه وتشطيب محترم، متاحة بأربعة ألوان تناسب كل ستايل.',specs:['ماكينة ياباني','ضد المياه','تشطيب محترم','حزام معدن','4 ألوان','علبة هدية']},
+ {id:37,name:'CK ladies square gold',cat:'women',price:400,old:600,badge:'',img:IMG_CKSQUARE_BLACK,colors:[{name:'مينا أسود',img:IMG_CKSQUARE_BLACK},{name:'مينا دهبي',img:IMG_CKSQUARE_GOLD}],desc:'ساعة حريمي دهبي بسوار سلسلة مربعة ومينا أنيقة، شكل شيك يليق بالسهرات والهدايا.',specs:['سوار معدن دهبي','مينا أسود ودهبي','علبة هدية']},
+ {id:38,name:'Jess ladies oval gold',cat:'women',price:400,old:600,badge:'',img:IMG_JESS_BROWN,colors:[{name:'مينا بني',img:IMG_JESS_BROWN},{name:'مينا أحمر',img:IMG_JESS_RED},{name:'مينا أبيض',img:IMG_JESS_WHITE},{name:'مينا دهبي',img:IMG_JESS_GOLD},{name:'مينا أسود',img:IMG_JESS_BLACK}],desc:'ساعة حريمي دهبي بسوار سلسلة بيضاوية ومينا ملونة، خفيفة وأنيقة ومتاحة بخمسة ألوان.',specs:['سوار معدن دهبي','5 ألوان مينا','خفيفة','علبة هدية']},
+ {id:39,name:'CK ladies crystal gold',cat:'women',price:400,old:600,badge:'',img:IMG_CKCRYSTAL_PINK,colors:[{name:'مينا بينك',img:IMG_CKCRYSTAL_PINK},{name:'مينا أسود',img:IMG_CKCRYSTAL_BLACK},{name:'مينا أبيض',img:IMG_CKCRYSTAL_WHITE}],desc:'ساعة حريمي دهبي بسوار كريستال بيضاوي فخم ومينا ناعمة، قطعة مجوهرات على إيدك.',specs:['سوار كريستال دهبي','3 ألوان مينا','علبة هدية']},
+ {id:40,name:'CK ladies oval gold',cat:'women',price:400,old:600,badge:'',img:IMG_CKOVAL_BLACK,colors:[{name:'مينا أسود',img:IMG_CKOVAL_BLACK},{name:'مينا أبيض',img:IMG_CKOVAL_WHITE},{name:'مينا دهبي',img:IMG_CKOVAL_GOLD}],desc:'ساعة حريمي دهبي بيضاوية بسوار سلسلة خرز وأرقام رومانية، أناقة كلاسيك بثلاثة ألوان.',specs:['سوار معدن دهبي','أرقام رومانية','3 ألوان مينا','علبة هدية']},
+ {id:41,name:'Tag Formula rubber',cat:'men',price:750,old:1000,badge:'',img:IMG_TAGRUBBER1,colors:[{name:'أخضر',img:IMG_TAGRUBBER1},{name:'أسود',img:IMG_TAGRUBBER2}],desc:'ساعة رجالي رياضية بأستيك ربر مريح ومينا قوية بإطار مرقم وعداد تاريخ، متاحة بالأخضر والأسود.',specs:['أستيك ربر','إطار مرقم','تاريخ','لونين','علبة هدية']},
+ {id:42,name:'Hublot rubber sport',cat:'men',price:650,old:950,badge:'',img:IMG_HUBLOTRUBBER1,colors:[{name:'أحمر',img:IMG_HUBLOTRUBBER1},{name:'أسود',img:IMG_HUBLOTRUBBER2},{name:'أبيض',img:IMG_HUBLOTRUBBER2},{name:'رمادي',img:IMG_HUBLOTRUBBER2}],desc:'ساعة رجالي رياضية بأستيك ربر ومينا سكيليتون مكشوفة بكرونوغراف، متاحة بالأحمر والأسود والأبيض والرمادي.',specs:['أستيك ربر','مينا سكيليتون','كرونوغراف','4 ألوان','علبة هدية']},
+ {id:43,name:'Hublot metal skeleton',cat:'men',price:750,old:1000,badge:'',img:IMG_HUBLOTMETAL1,colors:[{name:'أسود',img:IMG_HUBLOTMETAL1},{name:'فضي',img:IMG_HUBLOTMETAL2}],desc:'ساعة رجالي معدن بمينا سكيليتون مكشوفة وشكل مميز يلفت العين، متاحة بالأسود والفضي.',specs:['حزام معدن','مينا سكيليتون','لونين','علبة هدية']},  {id:3,name:'Hublot metal sport',cat:'men',price:700,old:1150,badge:'',img:IMG_HUBLOT1,desc:'ساعة رجالي معدن فضي بكرونوغراف ومينا قوية بتاريخ، حضور فخم يليق بكل ستايل.',specs:['حزام معدن','كرونوغراف','تاريخ','علبة هدية']},
+{id:44,name:'G-Shock sport green',cat:'men',price:800,old:1100,badge:'',img:IMG_GSHOCKGREEN,desc:'ساعة رجالي رياضية خضرا شفافة بمينا بني وشاشة ديجيتال، شكل جريء يلفت العين ومناسب للجيم والخروجات اليومية.',specs:['لون أخضر شفاف','شاشة ديجيتال','شكل رياضي','علبة هدية']},
+{id:45,name:'Mini Focus octagon metal',cat:'men',price:1500,old:2200,badge:'',img:IMG_MF_OCTTEX1,colors:[{name:'أزرق',img:IMG_MF_OCTTEX1},{name:'أسود',img:IMG_MF_OCTTEX2},{name:'أبيض',img:IMG_MF_OCTTEX3},{name:'أخضر',img:IMG_MF_OCTTEX4}],desc:'ساعة رجالي معدن بشكل مثمن ومينا كرونوغراف بتاريخ، حضور قوي ومتاحة بأربعة ألوان.',specs:['حزام معدن','كرونوغراف','تاريخ','4 ألوان','علبة هدية']},
+{id:46,name:'Mini Focus classic metal',cat:'men',price:1500,old:2200,badge:'',img:IMG_MF_ROUNDCLASSIC1,colors:[{name:'أخضر',img:IMG_MF_ROUNDCLASSIC1},{name:'تركوازي',img:IMG_MF_ROUNDCLASSIC2},{name:'أزرق فاتح',img:IMG_MF_ROUNDCLASSIC3}],desc:'ساعة رجالي معدن كلاسيك بمينا كرونوغراف وتاريخ، شكل أنيق يليق الشغل والخروجات.',specs:['حزام معدن','كرونوغراف','تاريخ','3 ألوان','علبة هدية']},
+{id:47,name:'Mini Focus sport rubber',cat:'men',price:1500,old:2200,badge:'',img:IMG_MF_RUBBERTACHY1,colors:[{name:'دهبي / أسود',img:IMG_MF_RUBBERTACHY1},{name:'أزرق',img:IMG_MF_RUBBERTACHY2},{name:'روز جولد / أسود',img:IMG_MF_RUBBERTACHY3},{name:'أسود',img:IMG_MF_RUBBERTACHY4},{name:'أخضر / أسود',img:IMG_MF_RUBBERTACHY5}],desc:'ساعة رجالي رياضية بحزام رابر ومينا كرونوغراف وتاريخ، خفيفة ومريحة ومتاحة بخمسة ألوان.',specs:['حزام رابر','كرونوغراف','تاريخ','5 ألوان','علبة هدية']},
+{id:48,name:'Mini Focus chronograph metal',cat:'men',price:1500,old:2200,badge:'',img:IMG_MF_ROUNDCHRONO1,colors:[{name:'أبيض',img:IMG_MF_ROUNDCHRONO1},{name:'أخضر',img:IMG_MF_ROUNDCHRONO2},{name:'أزرق',img:IMG_MF_ROUNDCHRONO3},{name:'أسود',img:IMG_MF_ROUNDCHRONO4}],desc:'ساعة رجالي معدن بمينا كرونوغراف وتاريخ وتفاصيل واضحة، متاحة بأربعة ألوان.',specs:['حزام معدن','كرونوغراف','تاريخ','4 ألوان','علبة هدية']},
+{id:49,name:'Mini Focus MF0612',cat:'men',price:1500,old:2200,badge:'',img:IMG_MF_MF06121,colors:[{name:'أسود',img:IMG_MF_MF06121},{name:'أزرق وفضي',img:IMG_MF_MF06122},{name:'أخضر',img:IMG_MF_MF06123},{name:'أسود ودهبي',img:IMG_MF_MF06124}],desc:'ساعة رجالي معدن بشكل مثمن ومينا كرونوغراف وتاريخ، من أشهر موديلات ميني فوكس ومتاحة بأربعة ألوان.',specs:['حزام معدن','كرونوغراف','تاريخ','4 ألوان','علبة هدية']},
+{id:50,name:'Mini Focus world timer metal',cat:'men',price:1500,old:2200,badge:'',img:IMG_MF_WORLDTIMER1,colors:[{name:'أبيض وأزرق',img:IMG_MF_WORLDTIMER1},{name:'أخضر',img:IMG_MF_WORLDTIMER2},{name:'أسود',img:IMG_MF_WORLDTIMER3}],desc:'ساعة رجالي معدن بإطار مدن العالم ومينا كرونوغراف وتاريخ، شكل مميز للي بيحب التفاصيل.',specs:['حزام معدن','كرونوغراف','تاريخ','3 ألوان','علبة هدية']},
+{id:51,name:'Mini Focus tachymetre metal',cat:'men',price:1500,old:2200,badge:'',img:IMG_MF_TACHYMETAL1,colors:[{name:'أبيض',img:IMG_MF_TACHYMETAL1},{name:'أسود',img:IMG_MF_TACHYMETAL2},{name:'أزرق',img:IMG_MF_TACHYMETAL3},{name:'أزرق غامق',img:IMG_MF_TACHYMETAL4}],desc:'ساعة رجالي معدن رياضية بإطار تاكيميتر ومينا كرونوغراف وتاريخ، متاحة بأربعة ألوان.',specs:['حزام معدن','كرونوغراف','تاريخ','4 ألوان','علبة هدية']},
 {id:52,name:'Mini Focus octagon slim metal',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_OCTSLIM1,colors:[{name:'بني',img:IMG_MF_OCTSLIM1},{name:'أبيض',img:IMG_MF_OCTSLIM2},{name:'أسود',img:IMG_MF_OCTSLIM3},{name:'أزرق',img:IMG_MF_OCTSLIM4}],desc:'ساعة رجالي معدن بشكل مثمن رفيع ومينا كرونوغراف وتاريخ، أناقة هادية ومتاحة بأربعة ألوان.',specs:['حزام معدن','كرونوغراف','تاريخ','4 ألوان','علبة هدية']},
 {id:53,name:'Mini Focus MF135',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_MF1351,colors:[{name:'أسود',img:IMG_MF_MF1351}],desc:'ساعة رجالي سودا بحزام رابر ومينا بسيطة بتاريخ وعقرب ثواني أحمر، شكل رياضي نضيف.',specs:['حزام رابر','تاريخ','علبة هدية']},
 {id:54,name:'Mini Focus MF344',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_MF3441,colors:[{name:'أسود وأحمر',img:IMG_MF_MF3441}],desc:'ساعة رجالي رياضية سودا بلمسات حمرا وحزام رابر ومينا كرونوغراف وتاريخ، شكل جريء يلفت العين.',specs:['حزام رابر','كرونوغراف','تاريخ','علبة هدية']},
@@ -709,24 +812,24 @@ var PRODUCTS=[
 {id:57,name:'Mini Focus tachymetre white',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_TACHY121,colors:[{name:'أبيض',img:IMG_MF_TACHY121}],desc:'ساعة رجالي معدن بمينا بيضا وإطار تاكيميتر أسود وكرونوغراف وتاريخ، شكل رياضي أنيق.',specs:['حزام معدن','كرونوغراف','تاريخ','علبة هدية']},
 {id:58,name:'Mini Focus MF177',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_MF1771,colors:[{name:'أزرق',img:IMG_MF_MF1771}],desc:'ساعة رجالي معدن بمينا زرقا كرونوغراف وتاريخ، لون غني يليق كل لبس.',specs:['حزام معدن','كرونوغراف','تاريخ','علبة هدية']},
 {id:59,name:'Mini Focus MF610',cat:'men',price:1500,old:2200,badge:'جديد',img:IMG_MF_MF6101,colors:[{name:'أسود',img:IMG_MF_MF6101}],desc:'ساعة رجالي معدن بمينا سودا كرونوغراف وتاريخ وحلقات فضية، تفاصيل قوية وشكل مميز.',specs:['حزام معدن','كرونوغراف','تاريخ','علبة هدية']},
- {id:4,name:'Swatch metal classic',cat:'men',price:800,old:1250,badge:'جديد',img:IMG_SWATCH1,colors:[{name:'أزرق',img:IMG_SWATCH1},{name:'أسود',img:IMG_SWATCH2},{name:'فضي',img:IMG_SWATCH3}],desc:'ساعة رجالي معدن فضي بمينا مميزة وعدادات تاريخ، خفيفة ومريحة ومتاحة بثلاثة ألوان.',specs:['حزام معدن','تاريخ','3 ألوان','علبة هدية']},
- {id:25,name:'Tissot leather classic',cat:'men',price:700,old:1100,badge:'جديد',img:IMG_TISSOT1,colors:[{name:'أبيض / حزام أسود',img:IMG_TISSOT1},{name:'بني / حزام أسود',img:IMG_TISSOT2},{name:'أبيض / حزام بني غامق',img:IMG_TISSOT3},{name:'أبيض / حزام بني فاتح',img:IMG_TISSOT4}],desc:'ساعة رجالي كلاسيك بأرقام رومانية وحزام جلد بنقشة تمساح ومينا بيوم وتاريخ، متاحة بأربعة ألوان.',specs:['حزام جلد','أرقام رومانية','يوم وتاريخ','4 ألوان','علبة هدية']},
- {id:26,name:'Omega metal automatic',cat:'men',price:1000,old:1600,badge:'جديد',img:IMG_OMEGA1,colors:[{name:'أزرق / فضي',img:IMG_OMEGA1},{name:'أسود / دهبي وفضي',img:IMG_OMEGA2},{name:'دهبي كامل',img:IMG_OMEGA3},{name:'فضي / دهبي وفضي',img:IMG_OMEGA4}],desc:'ساعة رجالي معدن أوتوماتيك بمينا بيوم وتاريخ وحزام معدن، متاحة بأربعة ألوان.',specs:['أوتوماتيك','حزام معدن','يوم وتاريخ','4 ألوان','علبة هدية']},
- {id:27,name:'Tissot metal automatic',cat:'men',price:1000,old:1600,badge:'جديد',img:IMG_TISSOTM1,colors:[{name:'أزرق / دهبي وفضي',img:IMG_TISSOTM1},{name:'أبيض / دهبي وفضي',img:IMG_TISSOTM2},{name:'أبيض / فضي',img:IMG_TISSOTM3},{name:'أسود / دهبي وفضي',img:IMG_TISSOTM4}],desc:'ساعة رجالي معدن أوتوماتيك بمينا بيوم وتاريخ وحزام معدن، متاحة بأربعة ألوان.',specs:['أوتوماتيك','حزام معدن','يوم وتاريخ','4 ألوان','علبة هدية']},
- {id:28,name:'Rolex metal automatic',cat:'men',price:1000,old:1600,badge:'جديد',img:IMG_ROLEXM1,desc:'ساعة رجالي معدن أوتوماتيك بمينا أبيض فضي وفتحة مكشوفة ويوم وتاريخ وحزام معدن.',specs:['أوتوماتيك','حزام معدن','فتحة مكشوفة','يوم وتاريخ','علبة هدية']},
- {id:5,name:'Ibso ladies classic',cat:'women',price:1600,old:2200,badge:'جديد',img:IMG_IBSO1,colors:[{name:'أبيض / دهبي',img:IMG_IBSO1},{name:'دهبي / دهبي',img:IMG_IBSO2},{name:'أسود / دهبي',img:IMG_IBSO3},{name:'أخضر / دهبي',img:IMG_IBSO4},{name:'فيروزي / دهبي',img:IMG_IBSO5},{name:'بينك / دهبي',img:IMG_IBSO6},{name:'أبيض / فضي',img:IMG_IBSO7}],desc:'ساعة حريمي أنيقة بمينا ناعمة من غير أرقام وحزام معدن، متاحة بسبعة ألوان تناسب كل ستايل ومناسبة.',specs:['حزام معدن','7 ألوان','علبة هدية']},
- {id:6,name:'Ibso crystal ladies',cat:'women',price:1800,old:2400,badge:'جديد',img:IMG_IBSOCHRONO1,desc:'ساعة حريمي كرونوغراف بإطار كريستال لامع ومينا فضي بثلاثة عدادات ويوم وتاريخ وحزام أسود سيليكون مريح.',specs:['كرونوغراف','إطار كريستال','حزام سيليكون','يوم وتاريخ','علبة هدية']}, {id:7,name:'Ibso oval ladies',cat:'women',price:1600,old:2200,badge:'جديد',img:IMG_IBSOOVAL1,colors:[{name:'روز جولد',img:IMG_IBSOOVAL1},{name:'فضي',img:IMG_IBSOOVAL2},{name:'دهبي',img:IMG_IBSOOVAL3}],desc:'ساعة حريمي بيضاوية أنيقة بمينا بيضاء ناعمة ولمسات كريستال لامعة وسوار معدن رفيع، متاحة بثلاثة ألوان.',specs:['مينا بيضاوية','كريستال لامع','سوار معدن','3 ألوان','علبة هدية']},
- {id:8,name:'Ibso gold ladies',cat:'women',price:1700,old:2250,badge:'جديد',img:IMG_IBSOBLACK1,desc:'ساعة حريمي دهبي بمينا أسود أنيق وسوار معدن دهبي، قطعة فخمة تكمل أي لوك.',specs:['لون دهبي','مينا أسود','سوار معدن','علبة هدية']},
- {id:29,name:'Rolex ladies crystal',cat:'women',price:500,old:800,badge:'جديد',img:IMG_WROLEX1,colors:[{name:'دهبي',img:IMG_WROLEX1},{name:'فضي',img:IMG_WROLEX2}],desc:'ساعة حريمي أنيقة بإطار فصوص لامع ومينا بأرقام رومانية ويوم وتاريخ وسوار معدن، قطعة فخمة تكمل أي لوك.',specs:['إطار فصوص','أرقام رومانية','يوم وتاريخ','سوار معدن','علبة هدية']},
- {id:34,name:'Tissot chronograph metal',cat:'men',price:700,old:1000,badge:'جديد',img:IMG_TISSOTCHRONO1,colors:[{name:'دهبي وفضي / مينا كريمي',img:IMG_TISSOTCHRONO1},{name:'فضي / مينا كريمي',img:IMG_TISSOTCHRONO2},{name:'فضي / مينا أسود',img:IMG_TISSOTCHRONO3}],desc:'ساعة رجالي معدن كرونوغراف بثلاثة عدادات وتاريخ وحزام معدن، متاحة بثلاثة ألوان.',specs:['كرونوغراف','حزام معدن','تاريخ','3 ألوان','علبة هدية']},
- {id:9,name:'Orient leather classic',cat:'men',price:700,old:1100,badge:'جديد',img:IMG_ORIENT1,colors:[{name:'أبيض / حزام أسود',img:IMG_ORIENT1},{name:'أبيض / حزام بني',img:IMG_ORIENT2}],desc:'ساعة رجالي كلاسيك بحزام جلد بنقشة تمساح ومينا بيضاء أنيقة بيوم وتاريخ، متاحة بلونين.',specs:['حزام جلد','يوم وتاريخ','لونين','علبة هدية']},
- {id:10,name:'Rolex leather classic',cat:'men',price:700,old:1100,badge:'جديد',img:IMG_ROLEX1,colors:[{name:'بني / حزام أسود',img:IMG_ROLEX1},{name:'فضي / حزام بني فاتح',img:IMG_ROLEX2}],desc:'ساعة رجالي فخمة بحزام جلد بنقشة تمساح ومينا بيوم وتاريخ، متاحة بلونين يليقوا بكل ستايل.',specs:['حزام جلد','يوم وتاريخ','لونين','علبة هدية']},
- {id:30,name:'Diesel leather bold',cat:'men',price:700,old:1100,badge:'جديد',img:IMG_DIESEL1,colors:[{name:'أسود',img:IMG_DIESEL1},{name:'بني',img:IMG_DIESEL2},{name:'أزرق',img:IMG_DIESEL3},{name:'أخضر',img:IMG_DIESEL4}],desc:'ساعة رجالي جلد بتصميم جريء ومينا مميزة وتاريخ، متاحة بأربعة ألوان وبالعلبة والشنطة.',specs:['حزام جلد','تاريخ','4 ألوان','علبة هدية']},
- {id:31,name:'Rolex blue metal',cat:'men',price:899,old:1200,badge:'جديد',img:IMG_ROLEXBLUE1,desc:'ساعة رجالي معدن بمينا أزرق وإطار أزرق وأسود مرقم وعداد تاريخ شغال وحزام معدن، بالعلبة والشنطة.',specs:['حزام معدن','تاريخ','مينا أزرق','علبة هدية']},
- {id:32,name:'خاتم المسبحة الذكي',cat:'acc',price:750,old:999,badge:'جديد',img:IMG_RING1,colors:[{name:'أبيض',img:IMG_RING1},{name:'أحمر',img:IMG_RING5},{name:'أخضر',img:IMG_RING6}],short:'الأذكى: بيعد ويفكرك بالصلاة ويتوصل بالموبايل',desc:'تدوس الزرار يعد التسبيح ويهتز عند 33 و66 و99 و100، وشاشة صغيرة بتبين العدد والوقت. بيهتز يفكرك بمواقيت الصلوات الخمس، وبيتوصل بالموبايل بلوتوث مع تطبيق. مقاسه ثابت 20، وبييجي بالعلبة وكابل الشحن. يعني ده اختيارك لو عايز تذكير بالصلاة ومتابعة على الموبايل.',specs:['عداد تسبيح','تذكير بالصلوات الخمس','شاشة OLED','بلوتوث','مقاس 20','علبة هدية']},
- {id:33,name:'خاتم المسبحة البكرة',cat:'acc',price:650,old:850,badge:'جديد',img:IMG_ROLLER1,colors:[{name:'بينك',img:IMG_ROLLER1},{name:'أخضر',img:IMG_ROLLER2},{name:'أسود',img:IMG_ROLLER3},{name:'مع العلبة والشاحن',img:IMG_ROLLER4}],short:'الأبسط: تلف البكرة يعد، من غير موبايل',desc:'تلف البكرة الدهبي يعد التسبيح لحد 9999، وفيه 7 قنوات عد منفصلة لأذكار مختلفة، واهتزاز عند 33 و100. مقاسه بيتمدد ويتظبط على أي صوبع، وبيتشحن Type-C، وبييجي بالعلبة وكابل الشحن. من غير بلوتوث ولا تطبيق ولا تذكير صلاة. يعني ده اختيارك لو عايز عد بسيط ومقاس مرن وسعر أقل.',specs:['بكرة عد دوّارة','7 قنوات عد','شاشة OLED','اهتزاز تنبيه','مقاس قابل للتعديل','شحن Type-C']},
+ {id:4,name:'Swatch metal classic',cat:'men',price:800,old:1250,badge:'',img:IMG_SWATCH1,colors:[{name:'أزرق',img:IMG_SWATCH1},{name:'أسود',img:IMG_SWATCH2},{name:'فضي',img:IMG_SWATCH3}],desc:'ساعة رجالي معدن فضي بمينا مميزة وعدادات تاريخ، خفيفة ومريحة ومتاحة بثلاثة ألوان.',specs:['حزام معدن','تاريخ','3 ألوان','علبة هدية']},
+ {id:25,name:'Tissot leather classic',cat:'men',price:700,old:1100,badge:'',img:IMG_TISSOT1,colors:[{name:'أبيض / حزام أسود',img:IMG_TISSOT1},{name:'بني / حزام أسود',img:IMG_TISSOT2},{name:'أبيض / حزام بني غامق',img:IMG_TISSOT3},{name:'أبيض / حزام بني فاتح',img:IMG_TISSOT4}],desc:'ساعة رجالي كلاسيك بأرقام رومانية وحزام جلد بنقشة تمساح ومينا بيوم وتاريخ، متاحة بأربعة ألوان.',specs:['حزام جلد','أرقام رومانية','يوم وتاريخ','4 ألوان','علبة هدية']},
+ {id:26,name:'Omega metal automatic',cat:'men',price:1000,old:1600,badge:'',img:IMG_OMEGA1,colors:[{name:'أزرق / فضي',img:IMG_OMEGA1},{name:'أسود / دهبي وفضي',img:IMG_OMEGA2},{name:'دهبي كامل',img:IMG_OMEGA3},{name:'فضي / دهبي وفضي',img:IMG_OMEGA4}],desc:'ساعة رجالي معدن أوتوماتيك بمينا بيوم وتاريخ وحزام معدن، متاحة بأربعة ألوان.',specs:['أوتوماتيك','حزام معدن','يوم وتاريخ','4 ألوان','علبة هدية']},
+ {id:27,name:'Tissot metal automatic',cat:'men',price:1000,old:1600,badge:'',img:IMG_TISSOTM1,colors:[{name:'أزرق / دهبي وفضي',img:IMG_TISSOTM1},{name:'أبيض / دهبي وفضي',img:IMG_TISSOTM2},{name:'أبيض / فضي',img:IMG_TISSOTM3},{name:'أسود / دهبي وفضي',img:IMG_TISSOTM4}],desc:'ساعة رجالي معدن أوتوماتيك بمينا بيوم وتاريخ وحزام معدن، متاحة بأربعة ألوان.',specs:['أوتوماتيك','حزام معدن','يوم وتاريخ','4 ألوان','علبة هدية']},
+ {id:28,name:'Rolex metal automatic',cat:'men',price:1000,old:1600,badge:'',img:IMG_ROLEXM1,desc:'ساعة رجالي معدن أوتوماتيك بمينا أبيض فضي وفتحة مكشوفة ويوم وتاريخ وحزام معدن.',specs:['أوتوماتيك','حزام معدن','فتحة مكشوفة','يوم وتاريخ','علبة هدية']},
+ {id:5,name:'Ibso ladies classic',cat:'women',price:1600,old:2200,badge:'',img:IMG_IBSO1,colors:[{name:'أبيض / دهبي',img:IMG_IBSO1},{name:'دهبي / دهبي',img:IMG_IBSO2},{name:'أسود / دهبي',img:IMG_IBSO3},{name:'أخضر / دهبي',img:IMG_IBSO4},{name:'فيروزي / دهبي',img:IMG_IBSO5},{name:'بينك / دهبي',img:IMG_IBSO6},{name:'أبيض / فضي',img:IMG_IBSO7}],desc:'ساعة حريمي أنيقة بمينا ناعمة من غير أرقام وحزام معدن، متاحة بسبعة ألوان تناسب كل ستايل ومناسبة.',specs:['حزام معدن','7 ألوان','علبة هدية']},
+ {id:6,name:'Ibso crystal ladies',cat:'women',price:1800,old:2400,badge:'',img:IMG_IBSOCHRONO1,desc:'ساعة حريمي كرونوغراف بإطار كريستال لامع ومينا فضي بثلاثة عدادات ويوم وتاريخ وحزام أسود سيليكون مريح.',specs:['كرونوغراف','إطار كريستال','حزام سيليكون','يوم وتاريخ','علبة هدية']}, {id:7,name:'Ibso oval ladies',cat:'women',price:1600,old:2200,badge:'',img:IMG_IBSOOVAL1,colors:[{name:'روز جولد',img:IMG_IBSOOVAL1},{name:'فضي',img:IMG_IBSOOVAL2},{name:'دهبي',img:IMG_IBSOOVAL3}],desc:'ساعة حريمي بيضاوية أنيقة بمينا بيضاء ناعمة ولمسات كريستال لامعة وسوار معدن رفيع، متاحة بثلاثة ألوان.',specs:['مينا بيضاوية','كريستال لامع','سوار معدن','3 ألوان','علبة هدية']},
+ {id:8,name:'Ibso gold ladies',cat:'women',price:1700,old:2250,badge:'',img:IMG_IBSOBLACK1,desc:'ساعة حريمي دهبي بمينا أسود أنيق وسوار معدن دهبي، قطعة فخمة تكمل أي لوك.',specs:['لون دهبي','مينا أسود','سوار معدن','علبة هدية']},
+ {id:29,name:'Rolex ladies crystal',cat:'women',price:500,old:800,badge:'',img:IMG_WROLEX1,colors:[{name:'دهبي',img:IMG_WROLEX1},{name:'فضي',img:IMG_WROLEX2}],desc:'ساعة حريمي أنيقة بإطار فصوص لامع ومينا بأرقام رومانية ويوم وتاريخ وسوار معدن، قطعة فخمة تكمل أي لوك.',specs:['إطار فصوص','أرقام رومانية','يوم وتاريخ','سوار معدن','علبة هدية']},
+ {id:34,name:'Tissot chronograph metal',cat:'men',price:700,old:1000,badge:'',img:IMG_TISSOTCHRONO1,colors:[{name:'دهبي وفضي / مينا كريمي',img:IMG_TISSOTCHRONO1},{name:'فضي / مينا كريمي',img:IMG_TISSOTCHRONO2},{name:'فضي / مينا أسود',img:IMG_TISSOTCHRONO3}],desc:'ساعة رجالي معدن كرونوغراف بثلاثة عدادات وتاريخ وحزام معدن، متاحة بثلاثة ألوان.',specs:['كرونوغراف','حزام معدن','تاريخ','3 ألوان','علبة هدية']},
+ {id:9,name:'Orient leather classic',cat:'men',price:700,old:1100,badge:'',img:IMG_ORIENT1,colors:[{name:'أبيض / حزام أسود',img:IMG_ORIENT1},{name:'أبيض / حزام بني',img:IMG_ORIENT2}],desc:'ساعة رجالي كلاسيك بحزام جلد بنقشة تمساح ومينا بيضاء أنيقة بيوم وتاريخ، متاحة بلونين.',specs:['حزام جلد','يوم وتاريخ','لونين','علبة هدية']},
+ {id:10,name:'Rolex leather classic',cat:'men',price:700,old:1100,badge:'',img:IMG_ROLEX1,colors:[{name:'بني / حزام أسود',img:IMG_ROLEX1},{name:'فضي / حزام بني فاتح',img:IMG_ROLEX2}],desc:'ساعة رجالي فخمة بحزام جلد بنقشة تمساح ومينا بيوم وتاريخ، متاحة بلونين يليقوا بكل ستايل.',specs:['حزام جلد','يوم وتاريخ','لونين','علبة هدية']},
+ {id:30,name:'Diesel leather bold',cat:'men',price:700,old:1100,badge:'',img:IMG_DIESEL1,colors:[{name:'أسود',img:IMG_DIESEL1},{name:'بني',img:IMG_DIESEL2},{name:'أزرق',img:IMG_DIESEL3},{name:'أخضر',img:IMG_DIESEL4}],desc:'ساعة رجالي جلد بتصميم جريء ومينا مميزة وتاريخ، متاحة بأربعة ألوان وبالعلبة والشنطة.',specs:['حزام جلد','تاريخ','4 ألوان','علبة هدية']},
+ {id:31,name:'Rolex blue metal',cat:'men',price:899,old:1200,badge:'',img:IMG_ROLEXBLUE1,desc:'ساعة رجالي معدن بمينا أزرق وإطار أزرق وأسود مرقم وعداد تاريخ شغال وحزام معدن، بالعلبة والشنطة.',specs:['حزام معدن','تاريخ','مينا أزرق','علبة هدية']},
+ {id:32,name:'خاتم المسبحة الذكي',cat:'acc',price:750,old:999,badge:'',img:IMG_RING1,colors:[{name:'أبيض',img:IMG_RING1},{name:'أحمر',img:IMG_RING5},{name:'أخضر',img:IMG_RING6}],short:'الأذكى: بيعد ويفكرك بالصلاة ويتوصل بالموبايل',desc:'تدوس الزرار يعد التسبيح ويهتز عند 33 و66 و99 و100، وشاشة صغيرة بتبين العدد والوقت. بيهتز يفكرك بمواقيت الصلوات الخمس، وبيتوصل بالموبايل بلوتوث مع تطبيق. مقاسه ثابت 20، وبييجي بالعلبة وكابل الشحن. يعني ده اختيارك لو عايز تذكير بالصلاة ومتابعة على الموبايل.',specs:['عداد تسبيح','تذكير بالصلوات الخمس','شاشة OLED','بلوتوث','مقاس 20','علبة هدية']},
+ {id:33,name:'خاتم المسبحة البكرة',cat:'acc',price:650,old:850,badge:'',img:IMG_ROLLER1,colors:[{name:'بينك',img:IMG_ROLLER1},{name:'أخضر',img:IMG_ROLLER2},{name:'أسود',img:IMG_ROLLER3},{name:'مع العلبة والشاحن',img:IMG_ROLLER4}],short:'الأبسط: تلف البكرة يعد، من غير موبايل',desc:'تلف البكرة الدهبي يعد التسبيح لحد 9999، وفيه 7 قنوات عد منفصلة لأذكار مختلفة، واهتزاز عند 33 و100. مقاسه بيتمدد ويتظبط على أي صوبع، وبيتشحن Type-C، وبييجي بالعلبة وكابل الشحن. من غير بلوتوث ولا تطبيق ولا تذكير صلاة. يعني ده اختيارك لو عايز عد بسيط ومقاس مرن وسعر أقل.',specs:['بكرة عد دوّارة','7 قنوات عد','شاشة OLED','اهتزاز تنبيه','مقاس قابل للتعديل','شحن Type-C']},
 ];
-var state={cat:'all',q:'',sort:'featured'};
+var state={cat:'all',q:'',sort:'featured',shown:12};
 var selColor={};
 function pImg(p){return p.colors?p.colors[selColor[p.id]||0].img:p.img}
 function pColorName(p){return p.colors?p.colors[selColor[p.id]||0].name:''}
@@ -761,8 +864,10 @@ function visible(){
   return list;
 }
 function render(){
-  var grid=document.getElementById('grid'),list=visible();
-  if(!list.length){grid.innerHTML='<div class="empty">مفيش منتجات مطابقة، جرّب كلمة تانية.</div>';return}
+  var grid=document.getElementById('grid'),list=visible(),more=document.getElementById('moreBtn');
+  if(!list.length){grid.innerHTML='<div class="empty">مفيش منتجات مطابقة، جرّب كلمة تانية.</div>';if(more)more.hidden=true;return}
+  var total=list.length;list=list.slice(0,state.shown);
+  if(more){var left=total-list.length;more.hidden=left<=0;more.textContent='شوف المزيد ('+left+' منتج كمان)'}
   grid.innerHTML=list.map(function(p,idx){
     return '<article class="card" data-product="'+p.id+'"><div class="img" data-open="'+p.id+'"><img src="'+pImg(p)+'" alt="'+p.name+'" loading="'+(idx<4?'eager':'lazy')+'" decoding="async"'+(p.filter?' style="filter:'+p.filter+'"':'')+'>'+
     (p.badge?'<span class="badge">'+p.badge+'</span>':'')+'<span class="off">خصم '+off(p)+'%</span></div>'+
@@ -837,12 +942,13 @@ document.getElementById('copyBtn').addEventListener('click',function(){
 });
 document.getElementById('chips').addEventListener('click',function(e){
   var b=e.target.closest('[data-cat]');if(!b)return;
-  state.cat=b.getAttribute('data-cat');
+  state.cat=b.getAttribute('data-cat');state.shown=12;
   this.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',c===b)});
   render();
 });
-document.getElementById('searchInput').addEventListener('input',function(){state.q=this.value.trim();render()});
-document.getElementById('sortSelect').addEventListener('change',function(){state.sort=this.value;render()});
+document.getElementById('searchInput').addEventListener('input',function(){state.q=this.value.trim();state.shown=12;render()});
+document.getElementById('sortSelect').addEventListener('change',function(){state.sort=this.value;state.shown=12;render()});
+document.getElementById('moreBtn').addEventListener('click',function(){state.shown+=12;render()});
 document.body.addEventListener('click',function(e){
   var add=e.target.closest('[data-add]'),open=e.target.closest('[data-open]'),buy=e.target.closest('[data-buy]');
   var inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]'),rm=e.target.closest('[data-rm]'),col=e.target.closest('[data-color]');
