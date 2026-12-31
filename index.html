@@ -1118,7 +1118,8 @@ header{top:36px}
 .sticky-bar.is-visible{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
 .sticky-bar a,.sticky-bar button{flex:none;padding:9px 18px;font-size:.92rem;line-height:1.35;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 @media(prefers-reduced-motion:reduce){.sticky-bar{transition:none}}
-.toast{bottom:72px}
+.toast{bottom:auto;height:auto;width:max-content;left:50%;right:auto;transform:translateX(-50%)}
+.toast.show{transform:translateX(-50%)}
 @media(max-width:640px){
  .head{gap:9px;padding:7px 12px}
  .brand{font-size:.86rem;letter-spacing:.16em}
