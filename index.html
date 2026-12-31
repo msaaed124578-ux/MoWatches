@@ -1249,5 +1249,135 @@ body.drawer-open .sticky-bar{opacity:0!important;visibility:hidden!important;poi
 .toast-action{color:#f4e2a0;border-color:rgba(244,226,160,.8)}
 @media (prefers-reduced-motion:reduce){body.drawer-open .sticky-bar{transition:none}}
 </style>
+<style id="welcome-2027">
+/* Welcome 2027 (approved preview, temporary): greeting strip + hero title
+   with a calm gold shine + light gold/turquoise/white stars.
+   Auto-expires at the end of 2027-01-05 Cairo time (see script below);
+   remove this whole block after that date. No libraries, no images. */
+.welcome2027-strip{position:relative;text-align:center;font-size:14px;font-weight:700;line-height:1.5;padding:6px 10px;background:linear-gradient(90deg,#123b38,#0f766e,#123b38);color:#eafffb}
+.welcome2027-year{font-family:'El Messiri',serif;font-size:clamp(1.45rem,5vw,2.15rem);font-weight:700;line-height:1.35;margin:0 0 8px;color:#f7f3e8}
+.welcome2027-shine{background:linear-gradient(100deg,#f6e27a 20%,#fffbe6 40%,#d4af37 60%,#f6e27a 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:welcome2027Shine 4.5s ease-in-out infinite}
+@keyframes welcome2027Shine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+#welcome2027Fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:54}
+@media(max-width:640px){.welcome2027-strip{font-size:13px;padding:5px 8px}}
+@media (prefers-reduced-motion:reduce){.welcome2027-shine{animation:none}}
+</style>
+<script>
+(function(){
+  "use strict";
+  /* Temporary effect: visible only until the end of 2027-01-05 in Cairo
+     (2027-01-06T00:00:00+02:00). After that it removes itself even if
+     this block is still in the file. */
+  var END = Date.parse("2027-01-06T00:00:00+02:00");
+  if (!(Date.now() < END)) return;
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  var strip = document.createElement("div");
+  strip.className = "welcome2027-strip";
+  strip.textContent = "✦ سنة جديدة سعيدة ✦ أهلاً بـ 2027 ✦";
+  document.body.insertBefore(strip, document.body.firstChild);
+
+  var heroTxt = document.querySelector(".hero-txt");
+  var year = null;
+  if (heroTxt) {
+    year = document.createElement("p");
+    year.className = "welcome2027-year";
+    year.innerHTML = 'أهلاً بـ <span class="welcome2027-shine">2027</span>';
+    heroTxt.insertBefore(year, heroTxt.firstChild);
+  }
+
+  var canvas = null, raf = null, running = false;
+  function cleanup(){
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+    if (strip.parentNode) strip.parentNode.removeChild(strip);
+    if (year && year.parentNode) year.parentNode.removeChild(year);
+    window.removeEventListener("resize", onResize);
+    document.removeEventListener("visibilitychange", onVis);
+  }
+  /* Self-remove if the page stays open past the expiry moment. */
+  setTimeout(cleanup, Math.min(END - Date.now(), 2147483647));
+
+  if (reduced) return; /* static greeting only, no falling stars */
+
+  canvas = document.createElement("canvas");
+  canvas.id = "welcome2027Fx";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.appendChild(canvas);
+  var ctx = canvas.getContext("2d");
+  if (!ctx) { canvas.parentNode.removeChild(canvas); canvas = null; return; }
+
+  var W = 0, H = 0, parts = [];
+  var COLORS = ["212,175,55", "46,196,182", "255,248,225"];
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function makeParts(){
+    var n = Math.max(22, Math.min(46, Math.round(W / 26)));
+    parts = [];
+    for (var i = 0; i < n; i++){
+      parts.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1 + Math.random() * 2.2,
+        vy: .25 + Math.random() * .55,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: .004 + Math.random() * .01,
+        tw: Math.random() * Math.PI * 2,
+        c: COLORS[i % COLORS.length],
+        star: i % 3 === 0
+      });
+    }
+  }
+  function drawStar(x, y, r, alpha, c){
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "rgba(" + c + "," + alpha + ")";
+    ctx.beginPath();
+    for (var i = 0; i < 8; i++){
+      var ang = i * Math.PI / 4;
+      var rad = (i % 2 === 0) ? r * 2.1 : r * .8;
+      var px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function frame(){
+    if (!running) return;
+    if (Date.now() >= END) { cleanup(); return; }
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      p.y += p.vy; p.sway += p.swaySpeed; p.tw += .03;
+      var x = p.x + Math.sin(p.sway) * 14;
+      var alpha = .35 + Math.abs(Math.sin(p.tw)) * .55;
+      if (p.star) drawStar(x, p.y, p.r, alpha, p.c);
+      else {
+        ctx.beginPath();
+        ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + p.c + "," + alpha + ")";
+        ctx.fill();
+      }
+      if (p.y > H + 8){ p.y = -8; p.x = Math.random() * W; }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function onResize(){ if (running){ resize(); makeParts(); } }
+  function onVis(){
+    if (document.hidden && running){ cancelAnimationFrame(raf); raf = null; }
+    else if (!document.hidden && running && !raf){ raf = requestAnimationFrame(frame); }
+  }
+  window.addEventListener("resize", onResize);
+  document.addEventListener("visibilitychange", onVis);
+  running = true;
+  resize(); makeParts();
+  raf = requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
