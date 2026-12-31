@@ -543,6 +543,53 @@ section.block h2::after{background:#c9a227}
  .toolbar{margin:26px 0 22px}
 }
 </style>
+<style id="motion-touches-2026-12-31">
+/* Motion touches 2026-12-31 (UI-library table, hand-rolled CSS/JS only, no external library):
+   one easing curve cubic-bezier(.22,1,.36,1), 200-350ms, light stagger, light glass, reduced-motion respected */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+/* Light glass: sticky header + floating buttons, text stays readable */
+header{background:rgba(14,18,22,.84);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
+.sticky-cart{background:linear-gradient(160deg,rgba(236,210,122,.93),rgba(201,162,39,.89) 60%,rgba(169,135,31,.93));backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.sticky-wa{background:linear-gradient(160deg,rgba(14,124,134,.9),rgba(8,63,70,.92));backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.card{position:relative}
+/* Selected card: golden border + glow, no checkmark */
+.card.fx-selected{border-color:#c9a227!important;box-shadow:0 0 0 2px #c9a227,0 18px 38px rgba(201,162,39,.30)!important}
+@media (prefers-reduced-motion:no-preference){
+ .btn,.add,.chip,.cart-btn,.sticky-bar button,.sticky-bar a,.more-btn,.sort,.sw,.checkout{transition:transform .22s var(--ease),box-shadow .28s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+ .search input{transition:border-color .25s var(--ease)}
+ .card{transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .25s var(--ease)}
+ .card .img>img{transition:transform .35s var(--ease)}
+ /* Staggered card entrance on filter/search/sort/show-more (delay capped in JS) */
+ .grid .card.fx-enter{animation:fxCardIn .32s var(--ease) backwards;animation-delay:var(--d,0ms)}
+ @keyframes fxCardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+ .fx-reveal{transform:translateY(10px)}
+ .fx-reveal.fx-in{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+ .chip.active{animation:fxChip .32s var(--ease)}
+ @keyframes fxChip{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+ .cart-count.fx-pop,#stickyCount.fx-pop{animation:fxPop .32s var(--ease)}
+ @keyframes fxPop{40%{transform:scale(1.35)}}
+ .modal.open .sheet{animation:fxModal .32s var(--ease)}
+ @keyframes fxModal{from{opacity:0;transform:translateY(28px) scale(.97)}}
+ .drawer{transition:transform .34s var(--ease)!important}
+ .overlay{transition:opacity .25s var(--ease)}
+ .toast{transition:opacity .25s var(--ease),transform .25s var(--ease)}
+ .btn.fx-shine::after,.add.fx-shine::after{animation:fxShine .35s var(--ease)}
+ .fx-fly{transition:all .35s var(--ease)}
+ .fx-ripple{animation:fxRip .35s var(--ease) forwards}
+ .fx-spark{animation:fxSpark .35s var(--ease) forwards}
+ .grid .card.fx-added{animation:fxAdded .35s var(--ease)}
+ @keyframes fxAdded{35%{transform:scale(1.02);box-shadow:0 0 0 3px #c9a227,0 22px 44px rgba(80,61,30,.22)}}
+ .card.fx-added::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(236,210,122,.45) 50%,transparent 65%);transform:translateX(130%);pointer-events:none;animation:fxWave .35s var(--ease)}
+ @keyframes fxWave{to{transform:translateX(-130%)}}
+ .hero-img.fx-tilt{transition:transform .25s var(--ease)}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .news-ticker__track,.hero-img,.grid .card.fx-enter{animation:none!important}
+ .sticky-bar{transition:none!important}
+ .fx-reveal{opacity:1!important;transform:none!important}
+}
+</style>
 </head>
 <body>
 <div class="news-ticker news-ticker--watches" role="button" tabindex="0" aria-pressed="false" aria-label="شريط أخبار متحرك، دوس عليه للإيقاف أو التشغيل" title="دوس للإيقاف أو التشغيل" onclick="this.classList.toggle('is-paused');this.setAttribute('aria-pressed',this.classList.contains('is-paused'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><div class="news-ticker__track"><div class="news-ticker__group"><span class="news-ticker__item">عاين ساعتك عند الاستلام</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">الدفع InstaPay وفودافون كاش</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل لكل مصر</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">موديلات رجالي وحريمي</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عاين ساعتك عند الاستلام</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">الدفع InstaPay وفودافون كاش</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل لكل مصر</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">موديلات رجالي وحريمي</span><span class="news-ticker__dot" aria-hidden="true">◆</span></div><div class="news-ticker__group" aria-hidden="true"><span class="news-ticker__item">عاين ساعتك عند الاستلام</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">الدفع InstaPay وفودافون كاش</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل لكل مصر</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">موديلات رجالي وحريمي</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">عاين ساعتك عند الاستلام</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">الدفع InstaPay وفودافون كاش</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">توصيل لكل مصر</span><span class="news-ticker__dot" aria-hidden="true">◆</span><span class="news-ticker__item">موديلات رجالي وحريمي</span><span class="news-ticker__dot" aria-hidden="true">◆</span></div></div></div>
@@ -831,6 +878,7 @@ var PRODUCTS=[
  {id:33,name:'خاتم المسبحة البكرة',cat:'acc',price:650,old:850,badge:'',img:IMG_ROLLER1,colors:[{name:'بينك',img:IMG_ROLLER1},{name:'أخضر',img:IMG_ROLLER2},{name:'أسود',img:IMG_ROLLER3},{name:'مع العلبة والشاحن',img:IMG_ROLLER4}],short:'الأبسط: تلف البكرة يعد، من غير موبايل',desc:'تلف البكرة الدهبي يعد التسبيح لحد 9999، وفيه 7 قنوات عد منفصلة لأذكار مختلفة، واهتزاز عند 33 و100. مقاسه بيتمدد ويتظبط على أي صوبع، وبيتشحن Type-C، وبييجي بالعلبة وكابل الشحن. من غير بلوتوث ولا تطبيق ولا تذكير صلاة. يعني ده اختيارك لو عايز عد بسيط ومقاس مرن وسعر أقل.',specs:['بكرة عد دوّارة','7 قنوات عد','شاشة OLED','اهتزاز تنبيه','مقاس قابل للتعديل','شحن Type-C']},
 ];
 var state={cat:'all',q:'',sort:'featured',shown:12};
+var selectedCards={};
 var selColor={};
 function pImg(p){return p.colors?p.colors[selColor[p.id]||0].img:p.img}
 function pColorName(p){return p.colors?p.colors[selColor[p.id]||0].name:''}
@@ -864,30 +912,56 @@ function visible(){
   if(state.sort==='featured')list.sort(function(a,b){return a.id-b.id});
   return list;
 }
-function render(){
+function render(staggerFrom){
   var grid=document.getElementById('grid'),list=visible(),more=document.getElementById('moreBtn');
   if(!list.length){grid.innerHTML='<div class="empty">مفيش منتجات مطابقة، جرّب كلمة تانية.</div>';if(more)more.hidden=true;return}
   var total=list.length;list=list.slice(0,state.shown);
   if(more){var left=total-list.length;more.hidden=left<=0;more.textContent='شوف المزيد ('+left+' منتج كمان)'}
   grid.innerHTML=list.map(function(p,idx){
-    return '<article class="card" data-product="'+p.id+'"><div class="img" data-open="'+p.id+'"><img src="'+pImg(p)+'" alt="'+p.name+'" loading="'+(idx<4?'eager':'lazy')+'" decoding="async"'+(p.filter?' style="filter:'+p.filter+'"':'')+'>'+
+    var enter=(typeof staggerFrom==='number'&&idx>=staggerFrom);
+    var delay=enter?Math.min(idx-staggerFrom,10)*26:0;
+    return '<article class="card'+(selectedCards[p.id]?' fx-selected':'')+(enter?' fx-enter':'')+'"'+(enter?' style="--d:'+delay+'ms"':'')+' data-product="'+p.id+'"><div class="img" data-open="'+p.id+'"><img src="'+pImg(p)+'" alt="'+p.name+'" loading="'+(idx<4?'eager':'lazy')+'" decoding="async"'+(p.filter?' style="filter:'+p.filter+'"':'')+'>'+
     (p.badge?'<span class="badge">'+p.badge+'</span>':'')+'<span class="off">خصم '+off(p)+'%</span></div>'+
     '<div class="body"><span class="cat">'+CATS[p.cat]+'</span><h3 data-open="'+p.id+'">'+p.name+'</h3>'+(p.short?'<p class="short">'+p.short+'</p>':'')+
     swatches(p)+'<div class="price"><b>'+fmt(p.price)+'</b><s>'+fmt(p.old)+'</s></div>'+
     '<button class="add" data-add="'+p.id+'">ضيف للسلة</button></div></article>';
   }).join('');
 }
-render();
+render(0);
 function cartList(){return Object.keys(cart).map(function(key){var parts=key.split(':');var p=PRODUCTS.filter(function(x){return x.id==parts[0]})[0];var ci=parts[1]!==undefined?+parts[1]:null;return{key:key,product:p,colorIdx:ci,colorName:(p&&p.colors&&ci!==null)?p.colors[ci].name:'',img:(p&&p.colors&&ci!==null)?p.colors[ci].img:(p?p.img:''),qty:cart[key]}}).filter(function(x){return x.product&&x.qty>0})}
 function cartTotal(){return cartList().reduce(function(s,x){return s+x.product.price*x.qty},0)}
 function cartQty(){return cartList().reduce(function(s,x){return s+x.qty},0)}
 function saveCart(){try{localStorage.setItem('moCartWatches12',JSON.stringify(cart))}catch(e){}}
+/* Rolling numbers 2026-12-31: hand-rolled, ~300ms, cubic-bezier(.22,1,.36,1), exact final value, instant with reduced motion */
+function prefersReducedMotion(){try{return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}}
+function easeBezier(t){var x1=.22,y1=1,x2=.36,y2=1,u=t,i,cx,dx;for(i=0;i<5;i++){cx=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;dx=3*(1-u)*(1-u)*x1+6*(1-u)*u*(x2-x1)+3*u*u*(1-x2);if(!dx)break;u-=(cx-t)/dx;if(u<0)u=0;if(u>1)u=1}return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u}
+var numAnim={},cartRendered=false;
+function animateNum(el,to,format,instant){
+  if(!el)return;
+  var from=parseFloat(el.getAttribute('data-cur'));
+  if(isNaN(from))from=parseFloat(String(el.textContent||'').replace(/[^0-9.-]/g,''))||0;
+  el.setAttribute('data-num',to);
+  var key=el.id||'num';
+  if(numAnim[key]&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(numAnim[key]);
+  if(instant||prefersReducedMotion()||from===to||typeof requestAnimationFrame!=='function'){el.setAttribute('data-cur',to);el.textContent=format(to);return}
+  var start=null;
+  function frame(ts){
+    if(start===null)start=ts;
+    var t=Math.min(1,(ts-start)/300);
+    var v=Math.round(from+(to-from)*easeBezier(t));
+    el.setAttribute('data-cur',v);el.textContent=format(v);
+    if(t<1){numAnim[key]=requestAnimationFrame(frame)}
+    else{el.setAttribute('data-cur',to);el.textContent=format(to);delete numAnim[key]}
+  }
+  numAnim[key]=requestAnimationFrame(frame);
+}
 function renderCart(){
   var items=cartList(),box=document.getElementById('cartItems');
-  document.getElementById('cartCount').textContent=cartQty();
-  document.getElementById('stickyCount').textContent=cartQty();
-  document.getElementById('cartTotal').textContent=fmt(cartTotal());
-  document.getElementById('cartRemaining').textContent=fmt(Math.max(0,cartTotal()-200));
+  var qty=cartQty(),total=cartTotal(),instant=!cartRendered;cartRendered=true;
+  animateNum(document.getElementById('cartCount'),qty,function(n){return ''+n},instant);
+  animateNum(document.getElementById('stickyCount'),qty,function(n){return ''+n},instant);
+  animateNum(document.getElementById('cartTotal'),total,fmt,instant);
+  animateNum(document.getElementById('cartRemaining'),Math.max(0,total-200),fmt,instant);
   document.getElementById('checkoutBtn').disabled=!items.length;
   if(!items.length){box.innerHTML='<p style="text-align:center;color:var(--muted);padding:30px 0">السلة فاضية، ضيف اللي يعجبك من المنتجات.</p>';return}
   box.innerHTML=items.map(function(x){var p=x.product;
@@ -898,7 +972,7 @@ function renderCart(){
 var toastTimer;
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2200)}
 function cartKey(id){var p=PRODUCTS.filter(function(x){return x.id==id})[0];return (p&&p.colors)?id+':'+(selColor[id]||0):''+id}
-function addToCart(id){var k=cartKey(id);cart[k]=(cart[k]||0)+1;saveCart();renderCart();toast('اتضاف للسلة ✓')}
+function addToCart(id){var k=cartKey(id);cart[k]=(cart[k]||0)+1;selectedCards[id]=1;saveCart();renderCart();toast('اتضاف للسلة ✓')}
 function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open')}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open')}
 function openProduct(id){
@@ -945,11 +1019,11 @@ document.getElementById('chips').addEventListener('click',function(e){
   var b=e.target.closest('[data-cat]');if(!b)return;
   state.cat=b.getAttribute('data-cat');state.shown=12;
   this.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',c===b)});
-  render();
+  render(0);
 });
-document.getElementById('searchInput').addEventListener('input',function(){state.q=this.value.trim();state.shown=12;render()});
-document.getElementById('sortSelect').addEventListener('change',function(){state.sort=this.value;state.shown=12;render()});
-document.getElementById('moreBtn').addEventListener('click',function(){state.shown+=12;render()});
+document.getElementById('searchInput').addEventListener('input',function(){state.q=this.value.trim();state.shown=12;render(0)});
+document.getElementById('sortSelect').addEventListener('change',function(){state.sort=this.value;state.shown=12;render(0)});
+document.getElementById('moreBtn').addEventListener('click',function(){var from=state.shown;state.shown+=12;render(from)});
 document.body.addEventListener('click',function(e){
   var add=e.target.closest('[data-add]'),open=e.target.closest('[data-open]'),buy=e.target.closest('[data-buy]');
   var inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]'),rm=e.target.closest('[data-rm]'),col=e.target.closest('[data-color]');
@@ -967,7 +1041,7 @@ document.getElementById('closeDrawer').addEventListener('click',closeDrawer);
 document.getElementById('overlay').addEventListener('click',closeDrawer);
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();closeDrawer()}});
-render();renderCart();
+render(0);renderCart();
 </script>
 <script>var IMG_HERO_MF='images/img_hero_mf.svg';try{document.getElementById("heroImg").src=IMG_HERO_MF}catch(e){}</script>
 
@@ -981,7 +1055,7 @@ document.addEventListener('pointerdown',function(e){
  var d=Math.max(r.width,r.height);rip.style.width=rip.style.height=d+'px';
  rip.style.left=(e.clientX-r.left)+'px';rip.style.top=(e.clientY-r.top)+'px';
  if(getComputedStyle(b).position==='static')b.style.position='relative';
- b.appendChild(rip);setTimeout(function(){rip.remove()},650);
+ b.appendChild(rip);setTimeout(function(){rip.remove()},380);
 },true);
 document.addEventListener('click',function(e){
  var add=e.target.closest('[data-add]');if(!add)return;
@@ -991,7 +1065,7 @@ document.addEventListener('click',function(e){
  for(var i=0;i<7;i++){var sp=document.createElement('span');sp.className='fx-spark';sp.textContent='✦';
   sp.style.left=e.clientX+'px';sp.style.top=e.clientY+'px';
   sp.style.setProperty('--dx',(Math.random()*130-65)+'px');sp.style.setProperty('--dy',(-40-Math.random()*80)+'px');
-  document.body.appendChild(sp);(function(el){setTimeout(function(){el.remove()},850)})(sp)}
+  document.body.appendChild(sp);(function(el){setTimeout(function(){el.remove()},400)})(sp)}
  if(img&&target){var a=img.getBoundingClientRect(),t=target.getBoundingClientRect(),fly=img.cloneNode();
   fly.className='fx-fly';fly.style.left=a.left+'px';fly.style.top=a.top+'px';fly.style.width=a.width+'px';fly.style.height=a.height+'px';
   document.body.appendChild(fly);
@@ -999,7 +1073,7 @@ document.addEventListener('click',function(e){
    fly.style.width='36px';fly.style.height='36px';fly.style.opacity='.25';fly.style.borderRadius='50%';fly.style.transform='rotate(18deg)'});
   setTimeout(function(){fly.remove();
    ['cartCount','stickyCount'].forEach(function(id){var el=document.getElementById(id);if(el){el.classList.remove('fx-pop');void el.offsetWidth;el.classList.add('fx-pop')}});
-  },780)}
+  },370)}
 },true);
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('fx-in');io.unobserve(en.target)}})},{threshold:.08});
 function watch(){document.querySelectorAll('.card,.step,.faq,.benefit').forEach(function(el){if(!el.classList.contains('fx-reveal')){el.classList.add('fx-reveal');io.observe(el)}})}
