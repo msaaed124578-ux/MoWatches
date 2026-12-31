@@ -574,7 +574,7 @@ header{background:rgba(14,18,22,.84);backdrop-filter:blur(14px) saturate(1.25);-
  .overlay{transition:opacity .25s var(--ease)}
  .toast{transition:opacity .25s var(--ease),transform .25s var(--ease)}
  .btn.fx-shine::after,.add.fx-shine::after{animation:fxShine .35s var(--ease)}
- .fx-fly{transition:all .35s var(--ease)}
+ .fx-fly{transition:all .65s var(--ease)}
  .fx-ripple{animation:fxRip .35s var(--ease) forwards}
  .fx-spark{animation:fxSpark .35s var(--ease) forwards}
  .grid .card.fx-added{animation:fxAdded .35s var(--ease)}
@@ -940,7 +940,7 @@ function cartList(){return Object.keys(cart).map(function(key){var parts=key.spl
 function cartTotal(){return cartList().reduce(function(s,x){return s+x.product.price*x.qty},0)}
 function cartQty(){return cartList().reduce(function(s,x){return s+x.qty},0)}
 function saveCart(){try{localStorage.setItem('moCartWatches12',JSON.stringify(cart))}catch(e){}}
-/* Rolling numbers 2026-12-31: hand-rolled, ~300ms, cubic-bezier(.22,1,.36,1), exact final value, instant with reduced motion */
+/* Rolling numbers 2026-12-31: hand-rolled, ~600ms (slowed per Mohammed), cubic-bezier(.22,1,.36,1), exact final value, instant with reduced motion */
 function prefersReducedMotion(){try{return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}}
 function easeBezier(t){var x1=.22,y1=1,x2=.36,y2=1,u=t,i,cx,dx;for(i=0;i<5;i++){cx=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;dx=3*(1-u)*(1-u)*x1+6*(1-u)*u*(x2-x1)+3*u*u*(1-x2);if(!dx)break;u-=(cx-t)/dx;if(u<0)u=0;if(u>1)u=1}return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u}
 var numAnim={},cartRendered=false;
@@ -955,7 +955,7 @@ function animateNum(el,to,format,instant){
   var start=null;
   function frame(ts){
     if(start===null)start=ts;
-    var t=Math.min(1,(ts-start)/300);
+    var t=Math.min(1,(ts-start)/600);
     var v=Math.round(from+(to-from)*easeBezier(t));
     el.setAttribute('data-cur',v);el.textContent=format(v);
     if(t<1){numAnim[key]=requestAnimationFrame(frame)}
@@ -1090,7 +1090,7 @@ document.addEventListener('click',function(e){
    fly.style.width='36px';fly.style.height='36px';fly.style.opacity='.25';fly.style.borderRadius='50%';fly.style.transform='rotate(18deg)'});
   setTimeout(function(){fly.remove();
    ['cartCount','stickyCount'].forEach(function(id){var el=document.getElementById(id);if(el){el.classList.remove('fx-pop');void el.offsetWidth;el.classList.add('fx-pop')}});
-  },370)}
+  },670)}
 },true);
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('fx-in');io.unobserve(en.target)}})},{threshold:.08});
 function watch(){document.querySelectorAll('.card,.step,.faq,.benefit').forEach(function(el){if(!el.classList.contains('fx-reveal')){el.classList.add('fx-reveal');io.observe(el)}})}
