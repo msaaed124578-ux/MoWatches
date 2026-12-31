@@ -691,7 +691,12 @@ header{background:rgba(14,18,22,.84);backdrop-filter:blur(14px) saturate(1.25);-
       <label>ملاحظات (اختياري)<input id="custNotes" type="text" placeholder="أي ملاحظة على الطلب"></label>
       <p class="form-err" id="formErr" role="alert"></p>
     </div>
-    <button class="checkout" id="checkoutBtn">أكّد الحجز وابعت الطلب</button>
+    <div class="checkout-answers" aria-label="قبل ما تبعت الطلب">
+      <p><b>التوصيل:</b> لكل المحافظات، والشحن بيتحسب حسب المحافظة وبيتأكد على واتساب قبل الشحن.</p>
+      <p><b>المعاينة:</b> عاين المنتج عند الاستلام، ولو مش زي ما طلبته ما تستلمش.</p>
+      <p><b>لو رفضت عند المعاينة:</b> تأكيد الحجز 200 ج.م مش بيترجع، وبيفضل رصيد ليك لطلب جاي. وهو أصلًا بيتحسب من الإجمالي والباقي عند الاستلام.</p>
+    </div>
+    <button class="checkout" id="checkoutBtn">ابعت الطلب واتساب — الإجمالي <b id="checkoutTotal">0 ج.م</b></button>
     <div class="fallback" id="waFallback">
       <p>لو واتساب ما فتحش، انسخ رسالة الطلب وابعتها على الرقم ده:</p>
       <a class="num" href="tel:+201091810410">0109 181 0410</a>
@@ -894,7 +899,7 @@ try{cart=JSON.parse(localStorage.getItem('moCartWatches12')||'{}')}catch(e){cart
 function fmt(n){return n.toLocaleString('en-US')+' ج.م'}
 function off(p){return Math.round((1-p.price/p.old)*100)}
 var BRAND_KEYS=[['rolex','رولكس'],['mini focus','ميني فوكس مينى فوكس'],['tag','تاج تاغ'],['hublot','هوبلو هوبلوت'],['boss','بوس'],['omega','أوميجا اوميجا'],['tissot','تيسوت'],['diesel','ديزل'],['swatch','سواتش'],['orient','أورينت اورينت'],['zara','زارا'],['ibso','إبسو ابسو'],['g-shock','جي شوك جيشوك'],['ck','سي كيه'],['jess','جيس']];
-function normQ(t){return (t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[-_]/g,' ').replace(/\s+/g,' ').trim()}
+function normQ(t){return (t||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و').replace(/[-_]/g,' ').replace(/\s+/g,' ').trim()}
 function haystack(p){
   var h=p.name+' '+CATS[p.cat]+' '+(p.desc||'')+' '+((p.specs||[]).join(' '))+' '+((p.colors||[]).map(function(c){return c.name}).join(' '));
   var ln=p.name.toLowerCase();
@@ -970,6 +975,7 @@ function renderCart(){
   animateNum(document.getElementById('stickyCount'),qty,function(n){return ''+n},instant);
   animateNum(document.getElementById('cartTotal'),total,fmt,instant);
   animateNum(document.getElementById('cartRemaining'),Math.max(0,total-200),fmt,instant);
+  animateNum(document.getElementById('checkoutTotal'),total,fmt,instant);
   document.getElementById('checkoutBtn').disabled=!items.length;
   if(!items.length){box.innerHTML='<p style="text-align:center;color:var(--muted);padding:30px 0">السلة فاضية، ضيف اللي يعجبك من المنتجات.</p>';return}
   box.innerHTML=items.map(function(x){var p=x.product;
@@ -981,8 +987,8 @@ var toastTimer;
 function toast(msg,actionLabel,actionFn){var t=document.getElementById('toast');t.textContent='';var span=document.createElement('span');span.textContent=msg;t.appendChild(span);t.classList.toggle('has-action',!!actionLabel);if(actionLabel){var b=document.createElement('button');b.type='button';b.className='toast-action';b.textContent=actionLabel;b.onclick=function(){clearTimeout(toastTimer);t.classList.remove('show','has-action');if(actionFn)actionFn()};t.appendChild(b)}t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show','has-action')},actionLabel?5000:2200)}
 function cartKey(id){var p=PRODUCTS.filter(function(x){return x.id==id})[0];return (p&&p.colors)?id+':'+(selColor[id]||0):''+id}
 function addToCart(id){var k=cartKey(id);cart[k]=(cart[k]||0)+1;selectedCards[id]=1;saveCart();renderCart();toast('اتضاف للسلة ✓')}
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open')}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open')}
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');document.body.classList.add('drawer-open')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');document.body.classList.remove('drawer-open')}
 function openProduct(id){
   var p=PRODUCTS.filter(function(x){return x.id==id})[0];if(!p)return;
   document.getElementById('sheet').innerHTML=
@@ -1212,5 +1218,36 @@ header.is-hidden{transform:translateY(calc(-100% - 36px));visibility:hidden;poin
   }catch(e){}
 })();
 </script>
+<style id="ten-rules-2026-12-31">
+/* Ten rules applied 2026-12-31 (Paria/Matt/Arshan subset for Mo Watches):
+   answers beside checkout, floating buttons hide with drawer open,
+   numeric contrast fixes. Identity kept: charcoal/turquoise/gold blend-15. */
+.checkout-answers{border:1px solid rgba(14,124,134,.28);background:rgba(14,124,134,.07);border-radius:14px;padding:12px 14px;margin:14px 0;color:#24312c;font-size:.9rem;line-height:1.65}
+.checkout-answers p{margin:0 0 6px}.checkout-answers p:last-child{margin-bottom:0}
+.checkout-answers b{color:#083f46}
+.checkout{line-height:1.5;padding-inline:10px}
+.checkout b{font-variant-numeric:tabular-nums}
+/* Floating cart/WhatsApp buttons hide while the cart drawer is open */
+body.drawer-open .sticky-bar{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translate(-50%,16px);transition-delay:0s,0s,.28s}
+/* Contrast (WCAG ratios, worst gradient point):
+   ticker text was 4.46:1 on #0e7c86 -> midpoint darkened to #0c6f7a = 5.30:1;
+   ticker dot was 3.31:1 -> #f4e2a0 on #0c6f7a = 4.55:1;
+   hero was translucent over cream (muted text ~1.2-2.3:1 at the light glow)
+   -> same hues opaque, muted text lightened to #d7e3ea (4.50:1 on the
+   lightest #0c6f7a point, 8.88:1 at the #083f46 mid, 13.89:1 on charcoal);
+   sticky WhatsApp white was 4.20:1 worst-case over cream -> opaque
+   #0c6f7a start = 5.88:1; toast white 4.95:1 -> 5.88:1 and its undo
+   gold was 3.31:1 -> #f4e2a0 = 4.55:1. Header (5.68:1+) and footer
+   (8.00:1+) already passed, untouched. */
+.news-ticker--watches{background:linear-gradient(90deg,#0d1117,#0c6f7a 55%,#12161b)}
+.news-ticker--watches .news-ticker__dot{color:#f4e2a0}
+.hero{background:radial-gradient(120% 90% at 50% 0%,#0c6f7a 0%,#083f46 55%,#12161b 100%)}
+.hero p,.hero .from{color:#d7e3ea}
+.hero .btn-line{color:#7fe3f0;border-color:rgba(127,227,240,.65);background:rgba(8,63,70,.35)}
+.sticky-wa{background:linear-gradient(160deg,#0c6f7a,#083f46)}
+.toast{background:linear-gradient(160deg,#0c6f7a,#083f46)}
+.toast-action{color:#f4e2a0;border-color:rgba(244,226,160,.8)}
+@media (prefers-reduced-motion:reduce){body.drawer-open .sticky-bar{transition:none}}
+</style>
 </body>
 </html>
