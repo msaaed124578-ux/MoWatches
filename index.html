@@ -1015,7 +1015,7 @@ if(hero&&matchMedia('(hover:hover)').matches){
 </script>
 
 <style id="slim-bars-2026-12-31">
-/* Slim fixed bars 2026-12-31: ticker unchanged, thinner header, floating corner buttons */
+/* Slim fixed bars 2026-12-31: ticker unchanged, thinner header, floating buttons centered at bottom */
 header{top:36px}
 .head{flex-wrap:nowrap;gap:12px;padding:8px 14px}
 .brand{font-size:1.05rem;letter-spacing:.24em;white-space:nowrap;line-height:1.15}
@@ -1023,7 +1023,7 @@ header{top:36px}
 .search{order:initial;flex:1 1 auto;min-width:0;max-width:420px;margin-inline-start:auto}
 .search input{padding:6px 32px 6px 4px;font-size:.95rem}
 .cart-btn{width:40px;height:40px;margin-inline-start:0;flex:none}
-.sticky-bar{left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;background:none;border:none;border-top:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;gap:8px;justify-content:flex-end}
+.sticky-bar{left:50%;right:auto;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-width:calc(100vw - 16px);background:none;border:none;border-top:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;gap:8px;justify-content:center}
 .sticky-bar a,.sticky-bar button{flex:none;padding:9px 18px;font-size:.92rem;line-height:1.35;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .toast{bottom:72px}
 @media(max-width:640px){
@@ -1032,7 +1032,7 @@ header{top:36px}
  .brand small{display:none}
  .search input{padding:6px 30px 6px 2px}
  .cart-btn{width:38px;height:38px}
- .sticky-bar{right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
+ .sticky-bar{bottom:calc(10px + env(safe-area-inset-bottom))}
  .sticky-bar a,.sticky-bar button{padding:8px 15px;font-size:.9rem}
 }
 </style>
