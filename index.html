@@ -1116,16 +1116,30 @@ header{top:36px}
 (function(){
  var bar=document.querySelector('.sticky-bar');
  if(!bar)return;
+ /* Show only after the features row itself has scrolled past the top of the
+    screen, so the buttons can never cover it on any screen height
+    (a fixed 150px threshold still overlapped it by 19% on iPhone). */
+ var features=document.querySelector('.features');
  var ticking=false;
  function update(){
-  bar.classList.toggle('is-visible',window.scrollY>=150);
+  var show;
+  if(features){
+   show=features.getBoundingClientRect().bottom<=0;
+  }else{
+   show=window.scrollY>=150;
+  }
+  bar.classList.toggle('is-visible',show);
   ticking=false;
  }
  function onScroll(){
   if(!ticking){ticking=true;requestAnimationFrame(update)}
  }
  update();
+ if(features&&'IntersectionObserver' in window){
+  new IntersectionObserver(update,{threshold:0}).observe(features);
+ }
  window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll);
 })();
 </script>
 </body>
