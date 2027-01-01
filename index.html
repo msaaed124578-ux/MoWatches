@@ -1252,23 +1252,24 @@ body.drawer-open .sticky-bar{opacity:0!important;visibility:hidden!important;poi
 <style id="welcome-2027">
 /* Welcome 2027 (approved preview, temporary): greeting strip + hero title
    with a calm gold shine + light gold/turquoise/white stars.
-   Auto-expires at the end of 2027-01-05 Cairo time (see script below);
+   Auto-expires at the end of 2027-01-20 Cairo time (see script below);
    remove this whole block after that date. No libraries, no images. */
-.welcome2027-strip{position:relative;text-align:center;font-size:14px;font-weight:700;line-height:1.5;padding:6px 10px;background:linear-gradient(90deg,#123b38,#0f766e,#123b38);color:#eafffb}
-.welcome2027-year{font-family:'El Messiri',serif;font-size:clamp(1.45rem,5vw,2.15rem);font-weight:700;line-height:1.35;margin:0 0 8px;color:#f7f3e8}
-.welcome2027-shine{background:linear-gradient(100deg,#f6e27a 20%,#fffbe6 40%,#d4af37 60%,#f6e27a 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:welcome2027Shine 4.5s ease-in-out infinite}
+.welcome2027-strip{position:relative;text-align:center;font-size:14px;font-weight:700;line-height:1.5;padding:7px 10px;background:linear-gradient(90deg,#123b38,#0f766e 32%,#8a6d1f 50%,#0f766e 68%,#123b38);background-size:220% 100%;color:#fffbe6;text-shadow:0 1px 6px rgba(212,175,55,.55);border-bottom:1px solid rgba(212,175,55,.65);animation:welcome2027Strip 7s ease-in-out infinite}
+@keyframes welcome2027Strip{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+.welcome2027-year{font-family:'El Messiri',serif;font-size:clamp(1.55rem,5.4vw,2.35rem);font-weight:700;line-height:1.35;margin:0 0 8px;color:#f7f3e8;text-shadow:0 2px 14px rgba(212,175,55,.35)}
+.welcome2027-shine{background:linear-gradient(100deg,#d4af37 8%,#f6e27a 30%,#fffbe6 48%,#ffe98a 62%,#d4af37 88%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 7px rgba(246,226,122,.45));animation:welcome2027Shine 3.2s ease-in-out infinite}
 @keyframes welcome2027Shine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
 #welcome2027Fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:54}
-@media(max-width:640px){.welcome2027-strip{font-size:13px;padding:5px 8px}}
-@media (prefers-reduced-motion:reduce){.welcome2027-shine{animation:none}}
+@media(max-width:640px){.welcome2027-strip{font-size:13px;padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){.welcome2027-shine,.welcome2027-strip{animation:none}}
 </style>
 <script>
 (function(){
   "use strict";
-  /* Temporary effect: visible only until the end of 2027-01-05 in Cairo
-     (2027-01-06T00:00:00+02:00). After that it removes itself even if
+  /* Temporary effect: visible only until the end of 2027-01-20 in Cairo
+     (2027-01-21T00:00:00+02:00). After that it removes itself even if
      this block is still in the file. */
-  var END = Date.parse("2027-01-06T00:00:00+02:00");
+  var END = Date.parse("2027-01-21T00:00:00+02:00");
   if (!(Date.now() < END)) return;
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -1318,19 +1319,19 @@ body.drawer-open .sticky-bar{opacity:0!important;visibility:hidden!important;poi
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   function makeParts(){
-    var n = Math.max(22, Math.min(46, Math.round(W / 26)));
+    var n = Math.max(34, Math.min(68, Math.round(W / 18)));
     parts = [];
     for (var i = 0; i < n; i++){
       parts.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        r: 1 + Math.random() * 2.2,
-        vy: .25 + Math.random() * .55,
+        r: 1.2 + Math.random() * 2.5,
+        vy: .3 + Math.random() * .65,
         sway: Math.random() * Math.PI * 2,
         swaySpeed: .004 + Math.random() * .01,
         tw: Math.random() * Math.PI * 2,
         c: COLORS[i % COLORS.length],
-        star: i % 3 === 0
+        star: i % 5 < 2
       });
     }
   }
@@ -1355,7 +1356,7 @@ body.drawer-open .sticky-bar{opacity:0!important;visibility:hidden!important;poi
       var p = parts[i];
       p.y += p.vy; p.sway += p.swaySpeed; p.tw += .03;
       var x = p.x + Math.sin(p.sway) * 14;
-      var alpha = .35 + Math.abs(Math.sin(p.tw)) * .55;
+      var alpha = .45 + Math.abs(Math.sin(p.tw)) * .55;
       if (p.star) drawStar(x, p.y, p.r, alpha, p.c);
       else {
         ctx.beginPath();
